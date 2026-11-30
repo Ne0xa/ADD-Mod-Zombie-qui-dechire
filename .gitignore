@@ -1,0 +1,77 @@
+
+# =========================
+# Compilation / Build
+# =========================
+build/
+cmake-build-*/
+bin/
+obj/
+out/
+Debug/
+Release/
+x64/
+x86/
+
+# Fichiers compilés
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.dylib
+*.exe
+*.out
+*.pdb
+*.ilk
+*.pch
+
+# =========================
+# CMake
+# =========================
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+CTestTestfile.cmake
+
+# =========================
+# IDE
+# =========================
+.vscode/
+.idea/
+.vs/
+*.sln
+*.vcxproj
+*.vcxproj.user
+*.user
+
+# =========================
+# Debug
+# =========================
+*.log
+core
+core.*
+
+# =========================
+# OS
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# Temporary files
+# =========================
+*.tmp
+*.swp
+*.bak
+*~
+
+# =========================
+# SFML / Dependencies
+# =========================
+# Dépendances téléchargées ou compilées localement
+_dependencies/
+third_party/build/

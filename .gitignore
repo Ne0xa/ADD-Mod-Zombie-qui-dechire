@@ -43,7 +43,6 @@ CTestTestfile.cmake
 .idea/
 .vs/
 *.sln
-*.vcxproj
 *.vcxproj.user
 *.user
 

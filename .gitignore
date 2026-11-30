@@ -74,3 +74,4 @@ desktop.ini
 # Dépendances téléchargées ou compilées localement
 _dependencies/
 third_party/build/
+ModZombie/external

@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="ModZombie.vcxproj" />
+  <Project Path="ModZombie.vcxproj" Id="5f6c4fa6-209d-42c2-aae7-950fb6b28d11" />
 </Solution>

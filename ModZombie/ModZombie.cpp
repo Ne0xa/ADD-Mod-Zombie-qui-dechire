@@ -2,10 +2,24 @@
 //
 
 #include <iostream>
+#include <SFML/Graphics.hpp>
 
 int main()
 {
-    std::cout << "Hello World!\n";
+    sf::RenderWindow window(sf::VideoMode({ 800, 600 }), "ModZombie", sf::State::Windowed);
+    // Initialise everything below
+    // Game loop
+    while (window.isOpen()) {
+        while (const std::optional event = window.pollEvent())
+        {
+            // Close window: exit
+            if (event->is<sf::Event::Closed>())
+                window.close();
+        }
+        window.clear();
+        // Whatever I want to draw goes here
+        window.display();
+    }
 }
 
 // Exécuter le programme : Ctrl+F5 ou menu Déboguer > Exécuter sans débogage

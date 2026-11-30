@@ -1,34 +1,72 @@
-// ModZombie.cpp : Ce fichier contient la fonction 'main'. L'exécution du programme commence et se termine à cet endroit.
-//
-
 #include <iostream>
+#include <map>
+#include <optional>
 #include <SFML/Graphics.hpp>
+#include "Ennemi.h"
+#include "Player.h"
 
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode({ 800, 600 }), "ModZombie", sf::State::Windowed);
+    sf::RenderWindow window(sf::VideoMode({ 1920, 1080 }), "ModZombie", sf::State::Fullscreen);
+    window.setFramerateLimit(60);
+
     // Initialise everything below
-    // Game loop
-    while (window.isOpen()) {
-        while (const std::optional event = window.pollEvent())
+    std::map<unsigned int, Player> players;
+
+    // Manettes déjà branchées au lancement (aucun événement n'est envoyé pour elles)
+    for (unsigned int i = 0; i < sf::Joystick::Count; ++i)
+    {
+        if (sf::Joystick::isConnected(i))
+            players.try_emplace(i, i);   // clé = i, puis l'argument du constructeur Player(i)
+    }
+
+    sf::Clock clock;
+
+    while (window.isOpen()) // Loop auto
+    {
+        while (const std::optional event = window.pollEvent()) // Loop avec input
         {
+            if (const auto* connected = event->getIf<sf::Event::JoystickConnected>()) // Si connexion
+            {
+                players.try_emplace(connected->joystickId, connected->joystickId);
+            }
+
+            if (const auto* disconnected = event->getIf<sf::Event::JoystickDisconnected>()) // Si déco
+            {
+                players.erase(disconnected->joystickId);
+            }
+
+            if (const auto* pressed = event->getIf<sf::Event::JoystickButtonPressed>()) // Si bouton
+            {
+                std::cout << "Manette " << pressed->joystickId
+                    << " : bouton " << pressed->button << "\n";
+            }
+
+            if (const auto* moved = event->getIf<sf::Event::JoystickMoved>()) // X Y = stick gauche, Z R = stick droit
+            {
+                // test only déplacement dans player.cpp
+            }
+
+            if (const auto* key = event->getIf<sf::Event::KeyPressed>())      
+            {
+                if (key->code == sf::Keyboard::Key::Escape)
+                    window.close();
+            }
+
             // Close window: exit
             if (event->is<sf::Event::Closed>())
                 window.close();
         }
+
+        float dt = clock.restart().asSeconds();
+
+        for (auto& [id, player] : players)
+            player.update(dt);
+
+        
         window.clear();
-        // Whatever I want to draw goes here
+        for (auto& [id, player] : players)
+            player.draw(window);
         window.display();
     }
 }
-
-// Exécuter le programme : Ctrl+F5 ou menu Déboguer > Exécuter sans débogage
-// Déboguer le programme : F5 ou menu Déboguer > Démarrer le débogage
-
-// Astuces pour bien démarrer : 
-//   1. Utilisez la fenêtre Explorateur de solutions pour ajouter des fichiers et les gérer.
-//   2. Utilisez la fenêtre Team Explorer pour vous connecter au contrôle de code source.
-//   3. Utilisez la fenêtre Sortie pour voir la sortie de la génération et d'autres messages.
-//   4. Utilisez la fenêtre Liste d'erreurs pour voir les erreurs.
-//   5. Accédez à Projet > Ajouter un nouvel élément pour créer des fichiers de code, ou à Projet > Ajouter un élément existant pour ajouter des fichiers de code existants au projet.
-//   6. Pour rouvrir ce projet plus tard, accédez à Fichier > Ouvrir > Projet et sélectionnez le fichier .sln.

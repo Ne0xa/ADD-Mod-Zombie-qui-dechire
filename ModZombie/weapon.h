@@ -13,6 +13,7 @@ public:
 		shape.setFillColor(color);
 		shape.setOrigin({ -weaponOffset.x, -weaponOffset.y });
 		shape.setPosition(parentOrigin);
+		//bulletOffset = Vector2f({ -weaponOffset.x + shape.getSize().x,-weaponOffset.y});
 	}
 	virtual void shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin) = 0;
 	sf::RectangleShape shape;

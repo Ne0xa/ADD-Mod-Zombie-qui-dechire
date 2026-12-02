@@ -3,7 +3,10 @@
 
 class bullet {
 public:
-	bullet(sf::Angle angle);
 	sf::CircleShape shape;
 	float speed;
+	static bullet* createBullet(sf::Angle angle);
+
+private:
+	bullet(sf::Angle angle);
 };

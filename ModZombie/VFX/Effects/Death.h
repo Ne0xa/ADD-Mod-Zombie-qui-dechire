@@ -1,6 +1,4 @@
 #pragma once
+#include "../ParticleSystem.h"
 
-class Death
-{
-};
-
+void playerDeath(ParticleSystem& ps, sf::Vector2f pos, sf::Color playerColor);

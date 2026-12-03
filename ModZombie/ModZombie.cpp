@@ -4,7 +4,7 @@
 #include <SFML/Graphics.hpp>
 #include "Ennemi.h"
 #include "Player.h"
-
+#include "GameManager.h"
 
 
 int main()
@@ -21,7 +21,6 @@ int main()
     {
         while (const std::optional event = window.pollEvent()) // Loop avec input
         {
-            
 
             if (const auto* disconnected = event->getIf<sf::Event::JoystickDisconnected>()) // Si déco
             {
@@ -47,7 +46,7 @@ int main()
                     << " : bouton " << pressed->button << "\n";
                 if (players.contains(pressed->joystickId))
                 {
-                    players.at(pressed->joystickId).onButton(pressed->button);
+                    players.at(pressed->joystickId).onRelease(pressed->button);
                 }
             }
 
@@ -78,6 +77,7 @@ int main()
 
         float dt = clock.restart().asSeconds();
 
+        GameManager::getInstance()->update(dt);
         for (auto& [id, player] : players)
             player.update(dt);
 
@@ -85,6 +85,7 @@ int main()
         window.clear();
         for (auto& [id, player] : players)
             player.draw(window);
+        GameManager::getInstance()->draw(window);
         window.display();
     }
 }

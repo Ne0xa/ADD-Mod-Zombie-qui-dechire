@@ -1,4 +1,7 @@
 #include "GameManager.h"
+#include <SFML/System/Vector2.hpp>
+#include "bullet.h"
+
 GameManager* GameManager::instance = nullptr;
 
 GameManager* GameManager::getInstance()
@@ -8,4 +11,20 @@ GameManager* GameManager::getInstance()
         instance = new GameManager;
     }
     return instance;
+}
+
+void GameManager::update(float dt) 
+{
+    for (auto& ba : balles)
+    {
+        ba.update(dt);
+    }
+}
+
+void GameManager::draw(sf::RenderWindow& window)
+{
+    for (auto& ba : balles)
+    {
+        window.draw(ba.shape);
+    }
 }

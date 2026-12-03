@@ -19,6 +19,5 @@ private:
     sf::CircleShape shape;
     float speed = 300.f;
     sf::Color color;
-    bool shoot;
-    std::vector<bullet> bullets;
+    bool shoot =false;
 };

@@ -5,8 +5,8 @@ class bullet {
 public:
 	sf::CircleShape shape;
 	float speed;
-	static bullet* createBullet(sf::Angle angle);
-
+	static bullet* createBullet(sf::Angle angle, float speed, sf::Vector2f StartPos);
+	void update(float dt);
 private:
-	bullet(sf::Angle angle);
+	bullet(sf::Angle angle, float speed, sf::Vector2f StartPos);
 };

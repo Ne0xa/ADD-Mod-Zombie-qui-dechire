@@ -3,6 +3,7 @@
 #include "weapon.h"
 #include <random>
 #include "bullet.h"
+#include <iostream>
 
 Player::Player(unsigned int id)
     : controllerID(id), shape(20.f, 3)
@@ -43,10 +44,10 @@ void Player::update(float dt)
     {
         shape.setRotation(sf::radians(std::atan2(y, x))+sf::degrees(90.f));
     }
-
+    currentGun->decrementCd(dt);
     if (shoot) 
     {
-        currentGun->shoot(shape.getRotation(), color, shape.getOrigin());
+        currentGun->shoot(shape.getRotation(), color, shape.getPosition(), dt);
     }
     
 }
@@ -58,37 +59,23 @@ void Player::draw(sf::RenderWindow& window)
     currentGun->shape.setPosition(shape.getPosition());
     window.draw(currentGun->shape);
     
-    for (auto & i : bullets) 
-    {
-        window.draw(i.shape);
-    }
 }
 
 void Player::onButton(int id) 
 {
-    if (id == 0 || id == 7) // carré ou R2
+    if (id == 0) 
     {
         shoot = true;
-       // currentGun->shoot();
     }
 }
 
 void Player::onRelease(int id)
 {
-    if (id == 0 || id == 7)
+    if (id == 0)
     {
         shoot = false;
     }
 }
 
 
-void Player::addBullet(bullet bullet) 
-{
-    bullets.push_back(bullet);
-}
-
-void Player::removeBullet(const bullet& b)
-{
-    
-}
 

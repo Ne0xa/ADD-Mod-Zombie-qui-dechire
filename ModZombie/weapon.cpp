@@ -1,29 +1,36 @@
 #include "weapon.h"
 #include <SFML/Graphics.hpp>
+#include "bullet.h"
 
 
-
-void Pistolet::shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin)
+void Pistolet::shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin, float dt)
 {
-	
+    if (_cd <= 0)
+    {
+        std::cout << "shoot";
+        _cd = cd;
+        sf::Angle dir = angle - sf::degrees(90.f);
+        sf::Vector2f spawnPos = parentOrigin + bulletOffset.rotatedBy(dir);
+        bullet::createBullet(dir, 900.f, spawnPos);
+    }
 }
 
-void Shotgun::shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin)
-{
-
-}
-
-void MP5::shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin)
-{
-
-}
-
-void AR::shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin)
+void Shotgun::shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin, float dt)
 {
 
 }
 
-void Minigun::shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin)
+void MP5::shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin, float dt)
+{
+
+}
+
+void AR::shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin, float dt)
+{
+
+}
+
+void Minigun::shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin, float dt)
 {
 
 }

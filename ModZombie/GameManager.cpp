@@ -1,6 +1,6 @@
 #include "GameManager.h"
 #include <SFML/System/Vector2.hpp>
-#include "bullet.h"
+#include "Bullet.h"
 
 GameManager* GameManager::instance = nullptr;
 

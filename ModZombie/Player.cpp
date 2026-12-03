@@ -1,8 +1,8 @@
 #include "Player.h"
 #include <cmath>
-#include "weapon.h"
+#include "Weapon.h"
 #include <random>
-#include "bullet.h"
+#include "Bullet.h"
 #include <iostream>
 
 Player::Player(unsigned int id)
@@ -77,5 +77,9 @@ void Player::onRelease(int id)
     }
 }
 
+sf::Vector2f Player::getPosition() 
+{
+    return shape.getPosition();
+}
 
 

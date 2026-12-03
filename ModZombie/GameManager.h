@@ -1,13 +1,13 @@
 #pragma once
 #include <list>
-class bullet;
+class Bullet;
 namespace sf { class RenderWindow; }
 
 class GameManager
 {
 public:
 	static GameManager* getInstance();
-	std::list<bullet> balles;
+	std::list<Bullet> balles;
 	void update(float dt);
 	void draw(sf::RenderWindow& window);
 private:

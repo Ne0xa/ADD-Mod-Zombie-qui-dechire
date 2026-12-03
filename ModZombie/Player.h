@@ -1,7 +1,7 @@
 #pragma once
 #include <SFML/Graphics.hpp>
-#include "weapon.h"
-#include "bullet.h"
+#include "Weapon.h"
+#include "Bullet.h"
 class Player
 {
 public:
@@ -10,12 +10,12 @@ public:
     void draw(sf::RenderWindow& window);
     void onButton(int id);
     void onRelease(int id);
-    void addBullet(bullet bullet);
-    void removeBullet(const bullet& b);
+    void addBullet(Bullet bullet);
+    void removeBullet(const Bullet& b);
     unsigned int controllerID;
-
+    sf::Vector2f getPosition();
 private:
-    std::unique_ptr<weapon> currentGun = nullptr;
+    std::unique_ptr<Weapon> currentGun = nullptr;
     sf::CircleShape shape;
     float speed = 300.f;
     sf::Color color;

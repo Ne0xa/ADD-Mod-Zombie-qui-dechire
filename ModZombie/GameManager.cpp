@@ -1,6 +1,6 @@
 #include "GameManager.h"
 #include <SFML/System/Vector2.hpp>
-#include "bullet.h"
+#include "Bullet.h"
 
 GameManager* GameManager::instance = nullptr;
 
@@ -28,3 +28,4 @@ void GameManager::draw(sf::RenderWindow& window)
         window.draw(ba.shape);
     }
 }
+

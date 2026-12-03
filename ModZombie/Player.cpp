@@ -77,5 +77,9 @@ void Player::onRelease(int id)
     }
 }
 
+sf::Vector2f Player::getPosition() 
+{
+    return shape.getPosition();
+}
 
 

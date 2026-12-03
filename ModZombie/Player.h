@@ -13,7 +13,7 @@ public:
     void addBullet(Bullet bullet);
     void removeBullet(const Bullet& b);
     unsigned int controllerID;
-
+    sf::Vector2f getPosition();
 private:
     std::unique_ptr<Weapon> currentGun = nullptr;
     sf::CircleShape shape;

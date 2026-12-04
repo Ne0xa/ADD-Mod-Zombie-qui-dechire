@@ -3,10 +3,10 @@
 #include <utility>
 #include <iostream>
 
-class Weapon
+class weapon
 {
 public:
-	Weapon(sf::Vector2f size, sf::Vector2f weaponOffset, float cd, float dmg,
+	weapon(sf::Vector2f size, sf::Vector2f weaponOffset, float cd, float dmg,
 		sf::Color color, sf::Vector2f parentOrigin)
 		: weaponOffset(weaponOffset), cd(cd), dmg(dmg)
 	{
@@ -34,14 +34,14 @@ private:
 
 
 
-class Pistolet :public Weapon 
+class Pistolet :public weapon 
 {
 public:
 	 void shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin, float dt) override;
 	 sf::RectangleShape shape;
 
 	 Pistolet(sf::Color color, sf::Vector2f parentOrigin)
-		 : Weapon({ 20.f, 4.f }, 
+		 : weapon({ 20.f, 4.f }, 
 				  { 0.f, 10.f }, 
 			      1.5f,
 			      40.f,
@@ -58,7 +58,7 @@ public:
 		 std::cout << _cd;
 	 };
 private:
-	sf::Vector2f bulletOffset = sf::Vector2f({20.f, 12.f});
+	sf::Vector2f bulletOffset = sf::Vector2f({20.f, 14.f});
 	float cd = 1.5f;
 	float dmg = 40;
 	sf::Vector2f scale;
@@ -67,7 +67,7 @@ private:
 
 
 
-class Shotgun :public Weapon 
+class Shotgun :public weapon 
 {
 public:
 	void shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin, float dt) override;
@@ -88,7 +88,7 @@ private:
 
 
 
-class MP5 :public Weapon 
+class MP5 :public weapon 
 {
 public:
 	void shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin, float dt) override;
@@ -104,7 +104,7 @@ private:
 };
 
 
-class AR :public Weapon 
+class AR :public weapon 
 {
 public:
 	void shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin, float dt) override;
@@ -120,7 +120,7 @@ private:
 };
 
 
-class Minigun :public Weapon 
+class Minigun :public weapon 
 {
 public:
 	void shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin, float dt) override;

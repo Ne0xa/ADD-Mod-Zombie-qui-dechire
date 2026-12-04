@@ -1,6 +1,6 @@
-#include "Weapon.h"
+#include "weapon.h"
 #include <SFML/Graphics.hpp>
-#include "Bullet.h"
+#include "bullet.h"
 
 
 void Pistolet::shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin, float dt)
@@ -11,7 +11,7 @@ void Pistolet::shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin
         _cd = cd;
         sf::Angle dir = angle - sf::degrees(90.f);
         sf::Vector2f spawnPos = parentOrigin + bulletOffset.rotatedBy(dir);
-        Bullet::createBullet(dir, 900.f, spawnPos);
+        bullet::createBullet(dir, 900.f, spawnPos);
     }
 }
 

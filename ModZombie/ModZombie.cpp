@@ -5,31 +5,16 @@
 #include "Ennemi.h"
 #include "Player.h"
 #include "GameManager.h"
-#include "Spawner.h"
 
 
 int main()
 {
-    srand((unsigned int)time(nullptr));
-    sf::RenderWindow window(sf::VideoMode({ 1920, 1080 }), "ModZombie", sf::State::Windowed);
+    sf::RenderWindow window(sf::VideoMode({ 1920, 1080 }), "ModZombie", sf::State::Fullscreen);
     window.setFramerateLimit(60);
 
     // Initialise everything below
     std::map<unsigned int, Player> players;
-    std::vector<Ennemi> enemies;
 
-    SpawnerManager spawnerManager(5.f); 
-    spawnerManager.addSpawner({ -100.f, -100.f });
-    spawnerManager.addSpawner({ 960.f, -100.f });
-    spawnerManager.addSpawner({ 2020.f, -100.f });
-    spawnerManager.addSpawner({ -100.f, 540.f });
-    spawnerManager.addSpawner({ 2020.f, 540.f });
-    spawnerManager.addSpawner({ -100.f, 1180.f });
-    spawnerManager.addSpawner({ 960.f, 1180.f });
-    spawnerManager.addSpawner({ 2020.f, 1180.f });
-
-    float spawnTimer = 0.f;
-    const float spawnInterval = 2.f; 
     sf::Clock clock;
 
     while (window.isOpen()) // Loop auto
@@ -96,33 +81,8 @@ int main()
         for (auto& [id, player] : players)
             player.update(dt);
 
-        static Ennemi enemy({ 100.f, 100.f });
-        if (!players.empty())
-            enemy.update(dt, players.begin()->second.getPosition());
-
-        spawnerManager.update(dt);
-
-        spawnTimer += dt;
-        if (spawnTimer >= spawnInterval)
-        {
-            sf::Vector2f pos;
-            if (spawnerManager.useRandomSpawner(pos))
-            {
-                enemies.emplace_back(pos);
-                spawnTimer = 0.f;
-            }
-        }
-
-        if (!players.empty())
-        {
-            for (Ennemi& enemy : enemies)
-                enemy.update(dt, players.begin()->second.getPosition());
-        }
-
-
+        
         window.clear();
-        for (Ennemi& enemy : enemies)
-            enemy.draw(window);
         for (auto& [id, player] : players)
             player.draw(window);
         GameManager::getInstance()->draw(window);

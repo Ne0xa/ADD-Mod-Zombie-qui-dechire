@@ -151,7 +151,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Bullet.cpp" />
+    <ClCompile Include="bullet.cpp" />
     <ClCompile Include="Ennemi.cpp" />
     <ClCompile Include="GameManager.cpp" />
     <ClCompile Include="ModZombie.cpp">
@@ -159,8 +159,6 @@
       <AdditionalModuleDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">./external/SFML-2.5.1/include;%(AdditionalModuleDependencies)</AdditionalModuleDependencies>
     </ClCompile>
     <ClCompile Include="Player.cpp" />
-    <ClCompile Include="Spawner.cpp" />
-    <ClCompile Include="Weapon.cpp" />
     <ClCompile Include="VFX\Effects\BulletImpact.cpp" />
     <ClCompile Include="VFX\Effects\Death.cpp" />
     <ClCompile Include="VFX\Effects\Explosion.cpp" />
@@ -172,12 +170,10 @@
     <ClCompile Include="weapon.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Bullet.h" />
+    <ClInclude Include="bullet.h" />
     <ClInclude Include="Ennemi.h" />
     <ClInclude Include="GameManager.h" />
     <ClInclude Include="Player.h" />
-    <ClInclude Include="Spawner.h" />
-    <ClInclude Include="Weapon.h" />
     <ClInclude Include="VFX\Effects\BulletImpact.h" />
     <ClInclude Include="VFX\Effects\Death.h" />
     <ClInclude Include="VFX\Effects\Explosion.h" />

@@ -1,5 +1,4 @@
 #include "Ennemi.h"
-#include <cmath>
 #include <SFML/Graphics.hpp>
 
 

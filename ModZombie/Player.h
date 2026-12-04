@@ -1,7 +1,7 @@
 #pragma once
 #include <SFML/Graphics.hpp>
-#include "Weapon.h"
-#include "Bullet.h"
+#include "weapon.h"
+#include "bullet.h"
 class Player
 {
 public:
@@ -10,8 +10,8 @@ public:
     void draw(sf::RenderWindow& window);
     void onButton(int id);
     void onRelease(int id);
-    void addBullet(Bullet bullet);
-    void removeBullet(const Bullet& b);
+    void addBullet(bullet bullet);
+    void removeBullet(const bullet& b);
     unsigned int controllerID;
     sf::Vector2f getPosition();
     std::vector<std::unique_ptr<Weapon>> availableGuns;

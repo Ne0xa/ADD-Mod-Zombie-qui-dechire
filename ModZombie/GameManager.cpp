@@ -43,4 +43,3 @@ void GameManager::draw(sf::RenderWindow& window)
         window.draw(ba.shape);
     }
 }
-

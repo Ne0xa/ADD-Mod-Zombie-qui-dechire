@@ -1,6 +1,6 @@
 #pragma once
 #include <list>
-class Bullet;
+class bullet;
 namespace sf { class RenderWindow; }
 class Ennemi;
 

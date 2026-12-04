@@ -5,6 +5,7 @@ enum class EnemiType
     Zombie,
     Tank,
     Fast,
+    Small,
 };
 
 class Ennemi 

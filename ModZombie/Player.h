@@ -11,7 +11,7 @@ public:
     void onButton(int id);
     void onRelease(int id);
     unsigned int controllerID;
-    sf::Vector2f getPosition();
+    sf::Vector2f getPosition() ;
     std::vector<std::unique_ptr<Weapon>> availableGuns;
     sf::FloatRect getBounds() const { return shape.getGlobalBounds(); }
 

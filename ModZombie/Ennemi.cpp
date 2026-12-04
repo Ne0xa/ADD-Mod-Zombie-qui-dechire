@@ -7,22 +7,39 @@ Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
     float radius = 15.f;
     sf::Color color = sf::Color::Green;
 
-    if (type == EnemiType::Tank)
+    switch (type)
     {
+    case EnemiType::Tank:
+        radius = 60.f;
+        color = sf::Color::Red;
+        speed = 80.f;
+        hp = 500.f;
+        break;
+
+    case EnemiType::Fast:
+        radius = 20.f;
+        color = sf::Color::Yellow;
+        speed = 400.f;
+        hp = 30.f;
+        break;
+
+    case EnemiType::Zombie:
+    default:
         radius = 30.f;
         color = sf::Color::Green;
-        speed = 40.f;
-        hp = 500.f;
-    }
-    else
-    {
-        radius = 60.f;
-        speed = 80.f;
-        hp = 100.f;
-    }
-    else if {
         speed = 120.f;
+        hp = 150.f;
+        break;
+
+    case EnemiType::Small:
+        radius = 15.f;
+        color = sf::Color::Blue;
+        speed = 250.f;
+        hp = 100.f;
+        break;
     }
+    
+
 
     shape.setRadius(radius);
     shape.setFillColor(color);

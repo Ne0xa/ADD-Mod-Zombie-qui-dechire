@@ -10,6 +10,10 @@ Ennemi::Ennemi(sf::Vector2f position) {
     shape.setPosition(position);
 }
 
+Ennemi::~Ennemi()
+{
+}
+
 void Ennemi::update(float dt, const sf::Vector2f& positionJoueur) {
     sf::Vector2f direction = positionJoueur - shape.getPosition();
     float longueur = std::sqrt(direction.x * direction.x + direction.y * direction.y);
@@ -26,4 +30,13 @@ void Ennemi::draw(sf::RenderWindow& window) {
 
 sf::Vector2f Ennemi::getPosition() const {
     return shape.getPosition();
+}
+
+void Ennemi::takeDamage(float dmg)
+{
+    hp -= dmg;
+    if (hp <= 0) 
+    {
+        
+    }
 }

@@ -1,6 +1,7 @@
 #include "GameManager.h"
 #include <SFML/System/Vector2.hpp>
 #include "Bullet.h"
+#include "Ennemi.h"
 
 GameManager* GameManager::instance = nullptr;
 
@@ -19,7 +20,21 @@ void GameManager::update(float dt)
     {
         ba.update(dt);
     }
+    for (auto& bullet : balles) {
+        for (auto& ennemi : ennemis) {
+            if (bullet.getBounds().findIntersection(ennemi.getBounds())) {
+                ennemi.takeDamage(bullet.dmg);
+                bullet.alive = false;   
+                break;                  
+            }
+        }
+    }
+
+    // suppression après les boucles, jamais pendant
+    std::erase_if(balles, [](const Bullet& b) { return !b.alive; });
+    std::erase_if(ennemis, [](const Ennemi& e) { return e.hp <= 0; });
 }
+
 
 void GameManager::draw(sf::RenderWindow& window)
 {

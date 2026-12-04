@@ -18,7 +18,7 @@ Player::Player(unsigned int id)
     shape.setFillColor(color);
     shape.setPosition({  1920/2, 1080/2 });
     shape.setOrigin({ shape.getRadius(), shape.getRadius() });
-    currentGun = std::make_unique<Pistolet>(color, shape.getOrigin());
+    availableGuns.push_back(std::make_unique<Pistolet>(color, shape.getOrigin()));
 }
 
 void Player::update(float dt)
@@ -44,10 +44,10 @@ void Player::update(float dt)
     {
         shape.setRotation(sf::radians(std::atan2(y, x))+sf::degrees(90.f));
     }
-    currentGun->decrementCd(dt);
+    availableGuns[currentGun]->decrementCd(dt);
     if (shoot) 
     {
-        currentGun->shoot(shape.getRotation(), color, shape.getPosition(), dt);
+        availableGuns[currentGun]->shoot(shape.getRotation(), color, shape.getPosition(), dt);
     }
     
 }
@@ -55,9 +55,9 @@ void Player::update(float dt)
 void Player::draw(sf::RenderWindow& window)
 {
     window.draw(shape);
-    currentGun->shape.setRotation(shape.getRotation() - sf::degrees(90.f));
-    currentGun->shape.setPosition(shape.getPosition());
-    window.draw(currentGun->shape);
+    availableGuns[currentGun]->shape.setRotation(shape.getRotation() - sf::degrees(90.f));
+    availableGuns[currentGun]->shape.setPosition(shape.getPosition());
+    window.draw(availableGuns[currentGun]->shape);
     
 }
 

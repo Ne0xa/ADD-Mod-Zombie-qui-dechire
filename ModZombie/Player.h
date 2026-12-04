@@ -14,8 +14,11 @@ public:
     void removeBullet(const Bullet& b);
     unsigned int controllerID;
     sf::Vector2f getPosition();
+    std::vector<std::unique_ptr<Weapon>> availableGuns;
+    sf::FloatRect getBounds() const { return shape.getGlobalBounds(); }
+
 private:
-    std::unique_ptr<Weapon> currentGun = nullptr;
+    int currentGun = 0;
     sf::CircleShape shape;
     float speed = 300.f;
     sf::Color color;

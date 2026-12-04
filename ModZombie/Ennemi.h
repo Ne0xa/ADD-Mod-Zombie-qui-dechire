@@ -13,6 +13,7 @@ public:
     sf::FloatRect getBounds() const { return shape.getGlobalBounds(); }
     void takeDamage(float dmg);
     float hp = 100;
+    int scoreReward = 20;
 private:
     sf::CircleShape shape;   
     float speed = 80.f;    

@@ -2,7 +2,8 @@
 #include <SFML/System/Vector2.hpp>
 #include "Bullet.h"
 #include "Ennemi.h"
-
+#include <algorithm>
+#include <iostream>
 GameManager* GameManager::instance = nullptr;
 
 GameManager* GameManager::getInstance()
@@ -15,8 +16,8 @@ GameManager* GameManager::getInstance()
 }
 
 void GameManager::update(float dt) 
-{
-    for (auto& ba : balles)
+{ 
+    for (Bullet &ba : balles)
     {
         ba.update(dt);
     }
@@ -25,14 +26,27 @@ void GameManager::update(float dt)
             if (bullet.getBounds().findIntersection(ennemi.getBounds())) {
                 ennemi.takeDamage(bullet.dmg);
                 bullet.alive = false;   
+                {
+                    if (ennemi.hp <= 0) score += ennemi.scoreReward;
+                    hasUpdated = false;
+                }
                 break;                  
             }
         }
     }
 
-    // suppression après les boucles, jamais pendant
-    std::erase_if(balles, [](const Bullet& b) { return !b.alive; });
-    std::erase_if(ennemis, [](const Ennemi& e) { return e.hp <= 0; });
+
+
+
+    balles.erase(
+        std::remove_if(balles.begin(), balles.end(),
+            [](const Bullet& b) { return !b.alive; }),
+        balles.end());
+
+    ennemis.erase(
+        std::remove_if(ennemis.begin(), ennemis.end(),
+            [](const Ennemi& e) { return e.hp <= 0; }),
+        ennemis.end());
 }
 
 
@@ -42,4 +56,17 @@ void GameManager::draw(sf::RenderWindow& window)
     {
         window.draw(ba.shape);
     }
+
 }
+
+int GameManager::checkScore()
+{
+    if (!hasUpdated) 
+    {
+        hasUpdated = true;
+        return score;
+    }
+    return 0;
+}
+
+

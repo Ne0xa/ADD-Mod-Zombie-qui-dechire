@@ -1,12 +1,12 @@
 #pragma once
 #include <vector>
 #include <cstdlib>
-#include <SFML/Graphics.hpp>
+#include <SFML/System/Vector2.hpp>
 
 struct Spawner
 {
     sf::Vector2f position;
-    float cooldown = 0.f; 
+    float cooldown = 0.f;
 };
 
 class SpawnerManager
@@ -17,7 +17,7 @@ public:
     void addSpawner(sf::Vector2f position);
     void update(float dt);
 
-    
+
     bool useRandomSpawner(sf::Vector2f& outPosition);
 
 private:

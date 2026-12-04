@@ -1,6 +1,6 @@
 #pragma once
 #include <list>
-class bullet;
+class Bullet;
 namespace sf { class RenderWindow; }
 class Ennemi;
 
@@ -13,11 +13,12 @@ public:
 	void update(float dt);
 	void draw(sf::RenderWindow& window);
 	void addScore(int score);
+	int checkScore();
 private:
 	static GameManager* instance;
 	GameManager() = default;
 	int score;
-
+	bool hasUpdated = false;
 
 };
 

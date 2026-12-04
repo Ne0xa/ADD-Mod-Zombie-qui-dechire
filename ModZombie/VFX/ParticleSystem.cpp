@@ -9,6 +9,7 @@ Particle& ParticleSystem::emit(sf::Vector2f pos, sf::Vector2f vel, sf::Color col
 	p.color = color;
 	p.size = size;
 	p.sizeSpeed = sizeSpeed;
+	return particles.back();
 }
 
 bool ParticleSystem::isEmpty() const {

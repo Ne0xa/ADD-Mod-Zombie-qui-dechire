@@ -11,9 +11,10 @@
 int main()
 {
     srand((unsigned int)time(nullptr));
-    sf::RenderWindow window(sf::VideoMode({ 1920, 1080 }), "ModZombie", sf::State::Fullscreen);
+    sf::RenderWindow window(sf::VideoMode({ 1920, 1080 }), "ModZombie", sf::State::Windowed);
     window.setFramerateLimit(60);
 
+    std::vector<std::unique_ptr<Weapon>> availableGuns;
     // Initialise everything below
     std::map<unsigned int, Player> players;
     std::vector<Ennemi> enemies;
@@ -90,12 +91,48 @@ int main()
 
             }
         }
+        int i = GameManager::getInstance()->checkScore();
+
+        
+
 
         float dt = clock.restart().asSeconds();
 
         GameManager::getInstance()->update(dt);
         for (auto& [id, player] : players)
+        {
             player.update(dt);
+            if (i >= 300)
+            {
+                if (availableGuns.size() < 2)
+                {
+                    player.availableGuns.push_back(std::make_unique<Shotgun>(player.color, player.shape.getOrigin()));
+                }
+                if (i >= 800)
+                {
+                    if (availableGuns.size() < 3)
+                    {
+                        player.availableGuns.push_back(std::make_unique<MP5>(player.color, player.shape.getOrigin()));
+                    }
+                    if (i >= 1500)
+                    {
+                        if (availableGuns.size() < 3)
+                        {
+                            player.availableGuns.push_back(std::make_unique<AR>(player.color, player.shape.getOrigin()));
+                        }
+                        if (i >= 2500)
+                        {
+                            if (availableGuns.size() < 3)
+                            {
+                                player.availableGuns.push_back(std::make_unique<Minigun>(player.color, player.shape.getOrigin()));
+                            }
+
+                        }
+                    }
+
+                }
+            }
+        }
 
         if (!players.empty())
         {

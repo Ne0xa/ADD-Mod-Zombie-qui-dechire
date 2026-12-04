@@ -18,10 +18,10 @@ void VFXManager::playSpawn(sf::Vector2f pos, sf::Color color) {
 	spawn.start(pos, color);
 }
 
-void VFXManager::PlayerVisible() const {
+bool VFXManager::PlayerVisible() const {
 	return spawn.playerVisible();
 }
 
-void VFXManager::playerScale() const {
+float VFXManager::playerScale() const {
 	return spawn.playerScale();
 }

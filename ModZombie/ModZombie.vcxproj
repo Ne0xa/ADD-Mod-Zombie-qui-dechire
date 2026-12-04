@@ -166,7 +166,6 @@
     <ClCompile Include="VFX\Effects\Spawn.cpp" />
     <ClCompile Include="VFX\Particle.cpp" />
     <ClCompile Include="VFX\ParticleSystem.cpp" />
-    <ClCompile Include="VFX\VFXManager.cpp" />
     <ClCompile Include="weapon.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -174,6 +173,7 @@
     <ClInclude Include="Ennemi.h" />
     <ClInclude Include="GameManager.h" />
     <ClInclude Include="Player.h" />
+    <ClInclude Include="Spawner.h" />
     <ClInclude Include="VFX\Effects\BulletImpact.h" />
     <ClInclude Include="VFX\Effects\Death.h" />
     <ClInclude Include="VFX\Effects\Explosion.h" />

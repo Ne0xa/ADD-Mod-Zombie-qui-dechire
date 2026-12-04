@@ -1,5 +1,6 @@
 #include "Spawner.h"
 #include "GameManager.h"
+#include <SFML/Graphics.hpp>
 SpawnerManager::SpawnerManager(float cooldownDuration)
     : cooldownDuration(cooldownDuration)
 {

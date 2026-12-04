@@ -19,6 +19,7 @@ public:
     void takeDamage(float dmg);
     float hp = 100;
     bool isDead() const { return hp <= 0; }
+    int scoreReward = 20;
 private:
     sf::CircleShape shape;   
     float speed = 80.f;    

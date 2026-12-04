@@ -1,11 +1,32 @@
 #include "Ennemi.h"
 #include <SFML/Graphics.hpp>
+#include <cmath>
 
+Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
+{
+    float radius = 15.f;
+    sf::Color color = sf::Color::Green;
 
-Ennemi::Ennemi(sf::Vector2f position) {
-    shape.setRadius(15.f);
-    shape.setFillColor(sf::Color::Red);
-    shape.setOrigin({15.0f , 15.0f });
+    if (type == EnemiType::Tank)
+    {
+        radius = 30.f;
+        color = sf::Color::Green;
+        speed = 40.f;
+        hp = 500.f;
+    }
+    else
+    {
+        radius = 60.f;
+        speed = 80.f;
+        hp = 100.f;
+    }
+    else if {
+        speed = 120.f;
+    }
+
+    shape.setRadius(radius);
+    shape.setFillColor(color);
+    shape.setOrigin({ radius, radius });
     shape.setPosition(position);
 }
 

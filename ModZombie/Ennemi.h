@@ -1,11 +1,16 @@
 #pragma once
 #include <SFML/Graphics.hpp>
-
+enum class EnemiType
+{
+    Zombie,
+    Tank,
+    Fast,
+};
 
 class Ennemi 
 {
 public:
-    Ennemi(sf::Vector2f position);
+    Ennemi(sf::Vector2f position, EnemiType type = EnemiType::Zombie);
     ~Ennemi();
     void update(float dt,const sf::Vector2f& positionJoueur);
     void draw(sf::RenderWindow& window);
@@ -13,6 +18,7 @@ public:
     sf::FloatRect getBounds() const { return shape.getGlobalBounds(); }
     void takeDamage(float dmg);
     float hp = 100;
+    bool isDead() const { return hp <= 0; }
 private:
     sf::CircleShape shape;   
     float speed = 80.f;    

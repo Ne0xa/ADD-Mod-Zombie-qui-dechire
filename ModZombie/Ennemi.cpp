@@ -1,6 +1,8 @@
 #include "Ennemi.h"
 #include <SFML/Graphics.hpp>
 #include <cmath>
+#include "GameManager.h"
+#include <iostream>
 
 Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
 {
@@ -13,17 +15,16 @@ Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
         color = sf::Color::Green;
         speed = 40.f;
         hp = 500.f;
+        scoreReward = 100;
     }
     else
     {
         radius = 60.f;
         speed = 80.f;
         hp = 100.f;
-    }
-    else if {
-        speed = 120.f;
-    }
 
+        std::cout << hp;
+    }
     shape.setRadius(radius);
     shape.setFillColor(color);
     shape.setOrigin({ radius, radius });
@@ -32,6 +33,7 @@ Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
 
 Ennemi::~Ennemi()
 {
+    
 }
 
 void Ennemi::update(float dt, const sf::Vector2f& positionJoueur) {
@@ -55,8 +57,12 @@ sf::Vector2f Ennemi::getPosition() const {
 void Ennemi::takeDamage(float dmg)
 {
     hp -= dmg;
-    if (hp <= 0) 
-    {
-        
-    }
+    std::cout << "  ouch  " << hp;
 }
+
+void Ennemi::spawnEnnemi(sf::Vector2f position, EnemiType type)
+{
+    GameManager::getInstance()->ennemis.emplace_back(position, type);
+}
+
+

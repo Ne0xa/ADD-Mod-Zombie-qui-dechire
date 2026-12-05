@@ -15,21 +15,28 @@ GameManager* GameManager::getInstance()
     return instance;
 }
 
-void GameManager::update(float dt) 
+void GameManager::update(float dt, sf::Vector2f v) 
 { 
     for (Bullet &ba : balles)
     {
         ba.update(dt);
     }
-    for (auto& bullet : balles) {
-        for (auto& ennemi : ennemis) {
-            if (bullet.getBounds().findIntersection(ennemi.getBounds())) {
+
+    for (Ennemi& enemy : ennemis)
+        enemy.update(dt, v);
+
+    for (Bullet &bullet : balles) {
+        for (Ennemi &ennemi : ennemis) {
+            if (collides(bullet.shape, ennemi.shape)) 
+            {
                 ennemi.takeDamage(bullet.dmg);
                 bullet.alive = false;   
-                {
-                    if (ennemi.hp <= 0) score += ennemi.scoreReward;
-                    hasUpdated = false;
-                }
+                
+                    if (ennemi.hp <= 0) 
+                    {
+                        score += ennemi.scoreReward;
+                        hasUpdated = false;
+                    }
                 break;                  
             }
         }
@@ -52,11 +59,13 @@ void GameManager::update(float dt)
 
 void GameManager::draw(sf::RenderWindow& window)
 {
-    for (auto& ba : balles)
+    for (Bullet &ba : balles)
     {
         window.draw(ba.shape);
     }
 
+    for (Ennemi& enemy : ennemis)
+        enemy.draw(window);
 }
 
 int GameManager::checkScore()
@@ -70,3 +79,12 @@ int GameManager::checkScore()
 }
 
 
+bool GameManager::collides(const sf::CircleShape& a, const sf::CircleShape& b)
+{
+    sf::Vector2f ca = a.getPosition();
+    sf::Vector2f cb = b.getPosition();
+
+    sf::Vector2f d = ca - cb;
+    float r = a.getRadius() * a.getScale().x + b.getRadius() * b.getScale().x;
+    return d.x * d.x + d.y * d.y <= r * r;
+}

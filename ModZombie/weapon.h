@@ -24,10 +24,10 @@ public:
 		std::cout << _cd;
 	};
 	float _cd = 0.f;
+	float dmg;
 private:
 	sf::Vector2f bulletOffset;
 	float cd;
-	float dmg;
 	sf::Vector2f scale;
 	sf::Vector2f WeaponOffset;
 };
@@ -55,12 +55,11 @@ public:
 
 	 void decrementCd(float dt) override {
 		 _cd -= dt;
-		 std::cout << _cd;
 	 };
+	float dmg = 40;
 private:
 	sf::Vector2f bulletOffset = sf::Vector2f({20.f, 12.f});
 	float cd = 1.5f;
-	float dmg = 40;
 	sf::Vector2f scale;
 	sf::Vector2f WeaponOffset = sf::Vector2f({10,0});
 };
@@ -86,12 +85,11 @@ public:
 
 	void decrementCd(float dt) {
 		_cd -= dt;
-		std::cout << _cd;
 	};
+	float dmg = 30;
 private:
 	sf::Vector2f bulletOffset = sf::Vector2f({15.f, 14.f});
 	float cd = 2;
-	float dmg = 30;
 	sf::Vector2f scale;
 	sf::Vector2f WeaponOffset;
 };
@@ -115,12 +113,11 @@ public:
 
 	};virtual void decrementCd(float dt) {
 		_cd -= dt;
-		std::cout << _cd;
 	};
+	float dmg = 25;
 private:
 	sf::Vector2f bulletOffset = sf::Vector2f({15.f, 11.f});
 	float cd = .25f;
-	float dmg = 25;
 	sf::Vector2f scale;
 	sf::Vector2f WeaponOffset;
 };
@@ -143,12 +140,11 @@ public:
 
 	};virtual void decrementCd(float dt) {
 		_cd -= dt;
-		std::cout << _cd;
 	};
+	float dmg = 34;
 private:
 	sf::Vector2f bulletOffset = sf::Vector2f({ 25.f, 2.f });
 	float cd = .3f;
-	float dmg = 34;
 	sf::Vector2f scale;
 	sf::Vector2f WeaponOffset;
 };
@@ -168,16 +164,15 @@ public:
 
 };virtual void decrementCd(float dt) {
 	_cd -= dt;
-	std::cout << _cd;
 };
 	void shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin, float dt) override;
 	sf::RectangleShape shape;
 	float _cd = 0.f;
+	float dmg = 10;
 
 private:
 	sf::Vector2f bulletOffset = sf::Vector2f({ 55.f, 15.f });
 	float cd = .02f;
-	float dmg = 10;
 	sf::Vector2f scale;
 	sf::Vector2f WeaponOffset;
 };

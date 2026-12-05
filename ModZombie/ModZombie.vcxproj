@@ -159,6 +159,7 @@
       <AdditionalModuleDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">./external/SFML-2.5.1/include;%(AdditionalModuleDependencies)</AdditionalModuleDependencies>
     </ClCompile>
     <ClCompile Include="Player.cpp" />
+    <ClCompile Include="Spawner.cpp" />
     <ClCompile Include="VFX\Effects\BulletImpact.cpp" />
     <ClCompile Include="VFX\Effects\Death.cpp" />
     <ClCompile Include="VFX\Effects\Explosion.cpp" />

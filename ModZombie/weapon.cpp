@@ -11,7 +11,7 @@ void Pistolet::shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin
         _cd = cd;
         sf::Angle dir = angle - sf::degrees(90.f);
         sf::Vector2f spawnPos = parentOrigin + bulletOffset.rotatedBy(dir);
-        Bullet::createBullet(dir, 900.f, spawnPos);
+        Bullet::createBullet(dir, 900.f, spawnPos, dmg);
     }
 }
 
@@ -23,7 +23,7 @@ void Shotgun::shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin,
         _cd = cd;
         sf::Angle dir = angle - sf::degrees(90.f);
         sf::Vector2f spawnPos = parentOrigin + bulletOffset.rotatedBy(dir);
-        Bullet::createBullet(dir, 900.f, spawnPos);
+        Bullet::createBullet(dir, 900.f, spawnPos, dmg);
     }
 }
 
@@ -35,7 +35,7 @@ void MP5::shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin, flo
         _cd = cd;
         sf::Angle dir = angle - sf::degrees(90.f);
         sf::Vector2f spawnPos = parentOrigin + bulletOffset.rotatedBy(dir);
-        Bullet::createBullet(dir, 900.f, spawnPos);
+        Bullet::createBullet(dir, 900.f, spawnPos, dmg);
     }
 }
 
@@ -47,7 +47,7 @@ void AR::shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin, floa
         _cd = cd;
         sf::Angle dir = angle - sf::degrees(90.f);
         sf::Vector2f spawnPos = parentOrigin + bulletOffset.rotatedBy(dir);
-        Bullet::createBullet(dir, 900.f, spawnPos);
+        Bullet::createBullet(dir, 900.f, spawnPos, dmg);
     }
 }
 
@@ -59,7 +59,7 @@ void Minigun::shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin,
         _cd = cd;
         sf::Angle dir = angle - sf::degrees(90.f);
         sf::Vector2f spawnPos = parentOrigin + bulletOffset.rotatedBy(dir);
-        Bullet::createBullet(dir, 900.f, spawnPos);
+        Bullet::createBullet(dir, 900.f, spawnPos, dmg);
     }
 }
 

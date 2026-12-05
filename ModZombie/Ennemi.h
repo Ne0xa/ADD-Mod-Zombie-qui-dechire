@@ -20,8 +20,10 @@ public:
     float hp = 100;
     bool isDead() const { return hp <= 0; }
     int scoreReward = 20;
+    sf::CircleShape shape;
+
+    static void spawnEnnemi(sf::Vector2f position, EnemiType type = EnemiType::Zombie);
 private:
-    sf::CircleShape shape;   
     float speed = 80.f;    
 };
 

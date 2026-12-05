@@ -17,7 +17,7 @@ int main()
     std::vector<std::unique_ptr<Weapon>> availableGuns;
     // Initialise everything below
     std::map<unsigned int, Player> players;
-    std::vector<Ennemi> enemies;
+    std::list<Ennemi> enemies;
 
     SpawnerManager spawnerManager(5.f);
     spawnerManager.addSpawner({ -100.f, -100.f });
@@ -97,9 +97,11 @@ int main()
 
 
         float dt = clock.restart().asSeconds();
-
-        GameManager::getInstance()->update(dt);
-        for (auto& [id, player] : players)
+        if (players.size() >0)
+            GameManager::getInstance()->update(dt, players.begin()->second.getPosition());
+        else 
+            GameManager::getInstance()->update(dt,sf::Vector2f({0,0}));
+        for (auto& [id, player] : players) 
         {
             player.update(dt);
             if (i >= 300)
@@ -147,22 +149,15 @@ int main()
                 sf::Vector2f pos;
                 if (spawnerManager.useRandomSpawner(pos))
                 {
-                    enemies.emplace_back(pos);
+                    Ennemi::spawnEnnemi(pos);
                     spawnTimer = 0.f;
                 }
             }
         }
 
-        if (!players.empty())
-        {
-            for (Ennemi& enemy : enemies)
-                enemy.update(dt, players.begin()->second.getPosition());
-        }
         window.clear();
         for (auto& [id, player] : players)
             player.draw(window);
-        for (Ennemi& enemy : enemies)
-            enemy.draw(window);
         GameManager::getInstance()->draw(window);
         window.display();
     }

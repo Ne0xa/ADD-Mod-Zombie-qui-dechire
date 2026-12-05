@@ -18,7 +18,7 @@ Player::Player(unsigned int id)
     shape.setFillColor(color);
     shape.setPosition({  1920/2, 1080/2 });
     shape.setOrigin({ shape.getRadius(), shape.getRadius() });
-    availableGuns.push_back(std::make_unique<Minigun>(color, shape.getOrigin()));
+    availableGuns.push_back(std::make_unique<Pistolet>(color, shape.getOrigin()));
 }
 
 void Player::update(float dt)
@@ -61,11 +61,34 @@ void Player::draw(sf::RenderWindow& window)
     
 }
 
-void Player::onButton(int id) 
+void Player::onButton(int id)
 {
-    if (id == 0) 
+    if (id == 0)
     {
         shoot = true;
+    }
+    else if (id == 4)
+    {
+        if (availableGuns.size() != 1)
+        {
+            if (currentGun == 0)
+            {
+                currentGun = availableGuns.size() - 1;
+            }
+            else currentGun--;
+        }
+
+    }
+    else if (id == 5) 
+    {
+        if (availableGuns.size() != 1) 
+        {
+            if (currentGun == availableGuns.size() - 1)
+            {
+                currentGun = 0;
+            }
+            else currentGun++;
+        }
     }
 }
 
@@ -75,6 +98,11 @@ void Player::onRelease(int id)
     {
         shoot = false;
     }
+}
+
+sf::Vector2f Player::getPosition()
+{
+    return shape.getPosition();
 }
 
 

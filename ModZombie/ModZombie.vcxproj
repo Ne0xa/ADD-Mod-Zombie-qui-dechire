@@ -160,6 +160,7 @@
     </ClCompile>
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Spawner.cpp" />
+    <ClCompile Include="UIManager.cpp" />
     <ClCompile Include="VFX\Effects\BulletImpact.cpp" />
     <ClCompile Include="VFX\Effects\Death.cpp" />
     <ClCompile Include="VFX\Effects\Explosion.cpp" />
@@ -175,6 +176,7 @@
     <ClInclude Include="GameManager.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Spawner.h" />
+    <ClInclude Include="UIManager.h" />
     <ClInclude Include="VFX\Effects\BulletImpact.h" />
     <ClInclude Include="VFX\Effects\Death.h" />
     <ClInclude Include="VFX\Effects\Explosion.h" />

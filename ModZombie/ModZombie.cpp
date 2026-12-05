@@ -106,25 +106,25 @@ int main()
             player.update(dt);
             if (i >= 300)
             {
-                if (availableGuns.size() < 2)
+                if (player.availableGuns.size() < 2)
                 {
                     player.availableGuns.push_back(std::make_unique<Shotgun>(player.color, player.shape.getOrigin()));
                 }
                 if (i >= 800)
                 {
-                    if (availableGuns.size() < 3)
+                    if (player.availableGuns.size() < 3)
                     {
                         player.availableGuns.push_back(std::make_unique<MP5>(player.color, player.shape.getOrigin()));
                     }
                     if (i >= 1500)
                     {
-                        if (availableGuns.size() < 3)
+                        if (player.availableGuns.size() < 4)
                         {
                             player.availableGuns.push_back(std::make_unique<AR>(player.color, player.shape.getOrigin()));
                         }
                         if (i >= 2500)
                         {
-                            if (availableGuns.size() < 3)
+                            if (player.availableGuns.size() < 5)
                             {
                                 player.availableGuns.push_back(std::make_unique<Minigun>(player.color, player.shape.getOrigin()));
                             }

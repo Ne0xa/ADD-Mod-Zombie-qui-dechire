@@ -4,6 +4,8 @@
 #include "Ennemi.h"
 #include <algorithm>
 #include <iostream>
+#include "UIManager.h"
+
 GameManager* GameManager::instance = nullptr;
 
 GameManager* GameManager::getInstance()
@@ -66,16 +68,13 @@ void GameManager::draw(sf::RenderWindow& window)
 
     for (Ennemi& enemy : ennemis)
         enemy.draw(window);
+
+    UIManager::getInstance()->draw(window, score);
 }
 
 int GameManager::checkScore()
 {
-    if (!hasUpdated) 
-    {
-        hasUpdated = true;
-        return score;
-    }
-    return 0;
+    return score ;
 }
 
 

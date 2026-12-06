@@ -15,7 +15,7 @@ int main()
     window.setFramerateLimit(60);
 
     std::vector<std::unique_ptr<Weapon>> availableGuns;
-    // Initialise everything below
+   
     std::map<unsigned int, Player> players;
     std::list<Ennemi> enemies;
 
@@ -28,10 +28,14 @@ int main()
     spawnerManager.addSpawner({ -100.f, 1180.f });
     spawnerManager.addSpawner({ 960.f, 1180.f });
     spawnerManager.addSpawner({ 2020.f, 1180.f });
-    spawnerManager.addSpawner({ 100.f, 560.f });
+    
     float spawnTimer = 0.f;
-    const float spawnInterval = 3.f;
-
+    float spawnCooldown = 3.f;
+    int tankChance = 25;   
+    int fastChance = 50;
+    int smallChance = 75;
+    float playerFactor = 1.5f;
+   
     sf::Clock clock;
 
     while (window.isOpen()) // Loop auto
@@ -142,14 +146,22 @@ int main()
             spawnTimer += dt;
 
             
-            float currentInterval = spawnInterval / (float)players.size();
+            float currentCooldown = spawnCooldown / (1.f + (players.size() - 1* playerFactor));
 
-            if (spawnTimer >= currentInterval)
+            if (spawnTimer >= currentCooldown)
             {
                 sf::Vector2f pos;
                 if (spawnerManager.useRandomSpawner(pos))
                 {
-                    Ennemi::spawnEnnemi(pos);
+                    EnemiType type = EnemiType::Zombie;
+
+                    if (rand() % 100 < tankChance)
+                        type = EnemiType::Tank;
+                    else if (rand() % 100 < fastChance)
+                        type = EnemiType::Fast;
+                    else if (rand() % 100 < smallChance)
+                        type = EnemiType::Small;
+                    Ennemi::spawnEnnemi(pos, type);
                     spawnTimer = 0.f;
                 }
             }

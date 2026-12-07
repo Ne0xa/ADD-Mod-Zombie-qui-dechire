@@ -5,6 +5,8 @@
 #include <algorithm>
 #include <iostream>
 #include "UIManager.h"
+#include <cmath>
+#include "Player.h"
 
 GameManager* GameManager::instance = nullptr;
 
@@ -24,8 +26,7 @@ void GameManager::update(float dt, sf::Vector2f v)
         ba.update(dt);
     }
 
-    for (Ennemi& enemy : ennemis)
-        enemy.update(dt, v);
+
 
     for (Bullet &bullet : balles) {
         for (Ennemi &ennemi : ennemis) {
@@ -43,7 +44,7 @@ void GameManager::update(float dt, sf::Vector2f v)
             }
         }
     }
-
+    separateEnemies();
 
 
 
@@ -58,6 +59,30 @@ void GameManager::update(float dt, sf::Vector2f v)
         ennemis.end());
 }
 
+void GameManager::updateEnemies(float dt, std::map<unsigned int, Player>& players)
+{
+    if (players.empty()) return;
+
+    for (Ennemi& enemy : ennemis)
+    {
+        sf::Vector2f target = players.begin()->second.getPosition();
+        float best = 1e30f;
+
+        for (std::pair<const unsigned int, Player>& entry : players)
+        {
+            sf::Vector2f p = entry.second.getPosition();
+            sf::Vector2f d = p - enemy.getPosition();
+            float dist = d.x * d.x + d.y * d.y;
+            if (dist < best)
+            {
+                best = dist;
+                target = p;
+            }
+        }
+
+        enemy.update(dt, target);
+    }
+}
 
 void GameManager::draw(sf::RenderWindow& window)
 {
@@ -95,6 +120,40 @@ bool GameManager::collides(const sf::CircleShape& a, const sf::CircleShape& b)
     sf::Vector2f d = ca - cb;
     float r = a.getRadius() * a.getScale().x + b.getRadius() * b.getScale().x;
     return d.x * d.x + d.y * d.y <= r * r;
+}
+
+void GameManager::separateEnemies()
+{
+    for (std::list<Ennemi>::iterator itA = ennemis.begin(); itA != ennemis.end(); ++itA)
+    {
+        std::list<Ennemi>::iterator itB = itA;
+        ++itB;
+        for (; itB != ennemis.end(); ++itB)
+        {
+            Ennemi& a = *itA;
+            Ennemi& b = *itB;
+
+            sf::Vector2f diff = b.getPosition() - a.getPosition();
+            float distance = std::sqrt(diff.x * diff.x + diff.y * diff.y);
+            float minDistance = a.getRadius() + b.getRadius();
+
+            if (distance < minDistance)
+            {
+                if (distance < 0.01f)
+                {
+                    diff = sf::Vector2f((float)(rand() % 100 - 50), (float)(rand() % 100 - 50));
+                    distance = std::sqrt(diff.x * diff.x + diff.y * diff.y);
+                    if (distance < 0.01f) continue;
+                }
+
+                sf::Vector2f direction = diff / distance;
+                float overlap = minDistance - distance;
+
+                a.move(-direction * (overlap / 2.f));
+                b.move(direction * (overlap / 2.f));
+            }
+        }
+    }
 }
 
 sf::Vector2f GameManager::checkCollide(const sf::CircleShape& a)

@@ -119,10 +119,9 @@ int main()
 
 
         float dt = clock.restart().asSeconds();
-        if (players.size() >0)
-            GameManager::getInstance()->update(dt, players.begin()->second.getPosition());
-        else 
-            GameManager::getInstance()->update(dt,sf::Vector2f({0,0}));
+        
+        GameManager::getInstance()->update(dt, sf::Vector2f());
+        GameManager::getInstance()->updateEnemies(dt, players);
         for (auto& [id, player] : players) 
         {
             player.update(dt);

@@ -33,10 +33,10 @@ int main()
     
     float spawnTimer = 0.f;
     float spawnCooldown = 3.f;
-    int tankChance = 25;   
-    int fastChance = 50;
+    int tankChance = 10;   
+    int fastChance = 5;
     int smallChance = 75;
-    float playerFactor = 1.5f;
+    float playerFactor = .5f;
    
     sf::Clock clock;
 

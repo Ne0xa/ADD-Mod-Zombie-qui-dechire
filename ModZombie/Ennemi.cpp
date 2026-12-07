@@ -6,6 +6,7 @@
 
 Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
 {
+    
     float radius = 15.f;
     sf::Color color = sf::Color::Green;
 
@@ -44,7 +45,7 @@ Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
 
 
         std::cout << hp;
-    }
+    
     shape.setRadius(radius);
     shape.setFillColor(color);
     shape.setOrigin({ radius, radius });

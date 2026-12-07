@@ -1,9 +1,10 @@
 #pragma once
 #include <list>
+#include <map>
 #include <SFML/Graphics.hpp>
 class Bullet;
 class Ennemi;
-
+class Player;
 class GameManager
 {
 public:
@@ -14,13 +15,16 @@ public:
 	void draw(sf::RenderWindow& window);
 	void addScore(int score);
 	int checkScore();
+	void separateEnemies();
+	void updateEnemies(float dt, std::map<unsigned int, Player>& players);
+	
 private:
 	bool collides(const sf::CircleShape& a, const sf::CircleShape& b);
 	static GameManager* instance; 
 	GameManager() = default;
 	int score = 0;
-
 	bool hasUpdated = false;
-
+	float targetTime = 5.f;
+	sf::Vector2f targetPosition{ 960.f, 540.f };
 };
 

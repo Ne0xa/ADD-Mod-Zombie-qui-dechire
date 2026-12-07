@@ -22,7 +22,9 @@ public:
     bool isDead() const { return hp <= 0; }
     int scoreReward = 20;
     sf::CircleShape shape;
-
+    float getRadius() {return shape.getRadius();}
+    void move(sf::Vector2f offset) {shape.move(offset); }
+    
     static void spawnEnnemi(sf::Vector2f position, EnemiType type = EnemiType::Zombie);
 private:
     float speed = 80.f;    

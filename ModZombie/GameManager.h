@@ -14,6 +14,7 @@ public:
 	void draw(sf::RenderWindow& window);
 	void addScore(int score);
 	int checkScore();
+	sf::Vector2f checkCollide(const sf::CircleShape& a);
 private:
 	bool collides(const sf::CircleShape& a, const sf::CircleShape& b);
 	static GameManager* instance; 

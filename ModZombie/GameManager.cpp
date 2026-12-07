@@ -68,8 +68,17 @@ void GameManager::draw(sf::RenderWindow& window)
 
     for (Ennemi& enemy : ennemis)
         enemy.draw(window);
+    std::string next;
 
-    UIManager::getInstance()->draw(window, score);
+    if (score < 300)  next = "Shotgun : 300";
+    else if (score < 800)  next = "MP5 : 800";
+    else if (score < 1500) next = "AR : 1500";
+    else if (score < 2500) next = "Minigun : 2500";
+    else                   next = "Toutes les armes débloquées";
+
+
+
+    UIManager::getInstance()->draw(window, score, next);
 }
 
 int GameManager::checkScore()
@@ -86,4 +95,16 @@ bool GameManager::collides(const sf::CircleShape& a, const sf::CircleShape& b)
     sf::Vector2f d = ca - cb;
     float r = a.getRadius() * a.getScale().x + b.getRadius() * b.getScale().x;
     return d.x * d.x + d.y * d.y <= r * r;
+}
+
+sf::Vector2f GameManager::checkCollide(const sf::CircleShape& a)
+{
+    for (Ennemi& ennemi : ennemis) 
+    {
+        if (collides(a, ennemi.shape)) 
+        {
+            return ennemi.shape.getPosition();
+        }
+    }
+    return a.getPosition();
 }

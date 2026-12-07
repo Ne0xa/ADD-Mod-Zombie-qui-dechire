@@ -26,11 +26,21 @@ void Player::update(float dt)
 
     float x = sf::Joystick::getAxisPosition(controllerID, sf::Joystick::Axis::X);
     float y = sf::Joystick::getAxisPosition(controllerID, sf::Joystick::Axis::Y);
+    if (!kb){
 
-    if (std::abs(x) < 15.f) x = 0.f;   // zone morte
-    if (std::abs(y) < 15.f) y = 0.f;
-
+        if (std::abs(x) < 15.f) x = 0.f;   // zone morte
+        if (std::abs(y) < 15.f) y = 0.f;
     shape.move({ x / 100.f * speed * dt, y / 100.f * speed * dt });
+
+    }
+    else
+    {
+        lerp += dt / 0.25f;                     
+        float t = std::min(lerp, 1.f);
+        t = 1.f - (1.f - t) * (1.f - t);       
+        shape.setPosition(kbOrigin + (kbAim - kbOrigin) * t);
+        if (lerp >= 1.f) kb = false;
+    }
 
 
     float z = sf::Joystick::getAxisPosition(controllerID, sf::Joystick::Axis::Z);
@@ -49,6 +59,11 @@ void Player::update(float dt)
     {
         availableGuns[currentGun]->shoot(shape.getRotation(), color, shape.getPosition(), dt);
     }
+
+    if (shape.getPosition().x > 1920 - shape.getRadius()) shape.setPosition({1920-shape.getRadius(), shape.getPosition().y});
+    if (shape.getPosition().x < 0 + shape.getRadius()) shape.setPosition({ 0+ shape.getRadius(), shape.getPosition().y });
+    if (shape.getPosition().y > 1080 - shape.getRadius()) shape.setPosition({ shape.getPosition().x, 1080 - shape.getRadius() });
+    if (shape.getPosition().y < shape.getRadius()) shape.setPosition({ shape.getPosition().x,  shape.getRadius() });
     
 }
 
@@ -63,7 +78,7 @@ void Player::draw(sf::RenderWindow& window)
 
 void Player::onButton(int id)
 {
-    if (id == 0)
+    if (id == 7)
     {
         shoot = true;
     }
@@ -94,7 +109,7 @@ void Player::onButton(int id)
 
 void Player::onRelease(int id)
 {
-    if (id == 0)
+    if (id == 7)
     {
         shoot = false;
     }

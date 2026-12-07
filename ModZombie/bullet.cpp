@@ -14,11 +14,15 @@ void Bullet::update(float dt)
 {
 	sf::Vector2f dir = sf::Vector2f(1.f, 0.f).rotatedBy(shape.getRotation());
 	shape.move(dir * speed*dt);
+	if ((shape.getPosition().x - shape.getRadius() > 1920 || shape.getPosition().x + shape.getRadius() < 0)||(shape.getPosition().y + shape.getRadius()<0 || shape.getPosition().y - shape.getRadius() > 1080 )  )
+	{
+		alive = false;
+	}
+
 }
 
 Bullet::~Bullet()
 {
-	std::cout << "bullet destroy";
 }
 
 Bullet::Bullet(sf::Angle angle, float _speed, sf::Vector2f StartPos, float _dmg)
@@ -29,7 +33,6 @@ Bullet::Bullet(sf::Angle angle, float _speed, sf::Vector2f StartPos, float _dmg)
 	shape.setRadius(2.f);
 	shape.setRotation(angle);
 	shape.setFillColor(sf::Color::White);
-	std::cout << " bullet create ";
 	dmg = _dmg;
 }
 

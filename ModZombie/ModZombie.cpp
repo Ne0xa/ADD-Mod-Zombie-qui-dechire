@@ -6,7 +6,7 @@
 #include "Player.h"
 #include "GameManager.h"
 #include "Spawner.h"
-
+#include"UIManager.h"
 
 int main()
 {
@@ -18,6 +18,8 @@ int main()
    
     std::map<unsigned int, Player> players;
     std::list<Ennemi> enemies;
+
+    int hp = 5;
 
     SpawnerManager spawnerManager(5.f);
     spawnerManager.addSpawner({ -100.f, -100.f });
@@ -50,8 +52,8 @@ int main()
 
             if (const auto* pressed = event->getIf<sf::Event::JoystickButtonPressed>()) // Si bouton
             {
-                std::cout << "Manette " << pressed->joystickId
-                    << " : bouton " << pressed->button << "\n";
+                //std::cout << "Manette " << pressed->joystickId
+                 //   << " : bouton " << pressed->button << "\n";
                 if (players.contains(pressed->joystickId))
                 {
                     players.at(pressed->joystickId).onButton(pressed->button);
@@ -63,8 +65,8 @@ int main()
             }
             if (const auto* pressed = event->getIf<sf::Event::JoystickButtonReleased>()) // Si bouton
             {
-                std::cout << "Manette " << pressed->joystickId
-                    << " : bouton " << pressed->button << "\n";
+                //std::cout << "Manette " << pressed->joystickId
+                 //   << " : bouton " << pressed->button << "\n";
                 if (players.contains(pressed->joystickId))
                 {
                     players.at(pressed->joystickId).onRelease(pressed->button);
@@ -97,7 +99,23 @@ int main()
         }
         int i = GameManager::getInstance()->checkScore();
 
-        
+        for (auto& [id, player] : players) 
+        {
+            sf::Vector2f ennem = GameManager::getInstance()->checkCollide(player.shape);
+            if (ennem != player.shape.getPosition())
+            {
+                sf::Vector2f away = player.getPosition() - ennem;      
+                float len = std::sqrt(away.x * away.x + away.y * away.y);
+                if (len > 0.f) away /= len;                             
+
+                player.kb = true;
+                player.lerp = 0.f;
+                player.kbOrigin = player.getPosition();
+                player.kbAim = player.kbOrigin + away * 250.f;      
+                UIManager::getInstance()->hp.pop_back();
+                hp--;
+            }
+        }
 
 
         float dt = clock.restart().asSeconds();
@@ -172,5 +190,21 @@ int main()
             player.draw(window);
         GameManager::getInstance()->draw(window);
         window.display();
+
+
+
+
+
+        if (hp <= 0) 
+        {
+            
+            window.close();
+            for (int i =0; i<100; i++)
+            {
+                std::cout << "PERDU GROS NULS" << std::endl;
+            }
+        }
     }
+
+
 }

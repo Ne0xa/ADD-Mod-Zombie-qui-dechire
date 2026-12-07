@@ -16,6 +16,7 @@ Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
         color = sf::Color::Red;
         speed = 80.f;
         hp = 500.f;
+        scoreReward = 100.f;
         break;
 
     case EnemiType::Fast:
@@ -23,6 +24,7 @@ Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
         color = sf::Color::Yellow;
         speed = 400.f;
         hp = 30.f;
+        scoreReward = 30.f;
         break;
 
     case EnemiType::Zombie:
@@ -38,13 +40,13 @@ Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
         color = sf::Color::Blue;
         speed = 250.f;
         hp = 100.f;
+        scoreReward = 10.f;
         break;
     }
     
 
 
-        std::cout << hp;
-    }
+    
     shape.setRadius(radius);
     shape.setFillColor(color);
     shape.setOrigin({ radius, radius });
@@ -77,7 +79,6 @@ sf::Vector2f Ennemi::getPosition() const {
 void Ennemi::takeDamage(float dmg)
 {
     hp -= dmg;
-    std::cout << "  ouch  " << hp;
 }
 
 void Ennemi::spawnEnnemi(sf::Vector2f position, EnemiType type)

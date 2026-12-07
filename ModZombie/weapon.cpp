@@ -7,7 +7,6 @@ void Pistolet::shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin
 {
     if (_cd <= 0)
     {
-        std::cout << "shoot";
         _cd = cd;
         sf::Angle dir = angle - sf::degrees(90.f);
         sf::Vector2f spawnPos = parentOrigin + bulletOffset.rotatedBy(dir);
@@ -19,7 +18,6 @@ void Shotgun::shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin,
 {
     if (_cd <= 0)
     {
-        std::cout << "shoot";
         _cd = cd;
         sf::Angle dir = angle - sf::degrees(90.f);
         sf::Vector2f spawnPos = parentOrigin + bulletOffset.rotatedBy(dir);
@@ -36,7 +34,6 @@ void MP5::shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin, flo
 {
     if (_cd <= 0)
     {
-        std::cout << "shoot";
         _cd = cd;
         sf::Angle dir = angle - sf::degrees(90.f);
         sf::Vector2f spawnPos = parentOrigin + bulletOffset.rotatedBy(dir);
@@ -48,7 +45,6 @@ void AR::shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin, floa
 {
     if (_cd <= 0)
     {
-        std::cout << "shoot";
         _cd = cd;
         sf::Angle dir = angle - sf::degrees(90.f);
         sf::Vector2f spawnPos = parentOrigin + bulletOffset.rotatedBy(dir);
@@ -60,7 +56,6 @@ void Minigun::shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin,
 {
     if (_cd <= 0)
     {
-        std::cout << "shoot";
         _cd = cd;
         sf::Angle dir = angle - sf::degrees(90.f);
         sf::Vector2f spawnPos = parentOrigin + bulletOffset.rotatedBy(dir);

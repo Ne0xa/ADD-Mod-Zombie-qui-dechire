@@ -20,4 +20,9 @@ public:
     float speed = 300.f;
     sf::Color color;
     bool shoot =false;
+
+    sf::Vector2f kbAim;
+    sf::Vector2f kbOrigin;
+    bool kb = false;
+    float lerp = 0;
 };

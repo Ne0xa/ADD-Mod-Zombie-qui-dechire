@@ -21,7 +21,6 @@ public:
 
 	virtual void decrementCd(float dt) {
 			_cd -= dt;
-		std::cout << _cd;
 	};
 	float _cd = 0.f;
 	float dmg;

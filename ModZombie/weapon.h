@@ -104,8 +104,8 @@ public:
 	MP5(sf::Color color, sf::Vector2f parentOrigin)
 		: Weapon({ 15.f, 2.f },
 			{ 0.f, 10.f },
-			.25f,
-			25.f,
+			.15f,
+			10.f,
 			color,
 			parentOrigin)
 	{
@@ -131,8 +131,8 @@ public:
 	AR(sf::Color color, sf::Vector2f parentOrigin)
 		: Weapon({ 25.f, 4.f },
 			{ 0.f, 10.f },
-			.3f,
-			34.f,
+			.333f,
+			60.f,
 			color,
 			parentOrigin)
 	{

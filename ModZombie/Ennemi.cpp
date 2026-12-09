@@ -9,7 +9,7 @@ Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
     
     float radius = 15.f;
     sf::Color color = sf::Color::Green;
-
+    _type = type;
     switch (type)
     {
     case EnemiType::Tank:

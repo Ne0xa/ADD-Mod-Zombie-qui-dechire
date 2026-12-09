@@ -18,8 +18,8 @@ public:
 	void separateEnemies();
 	void updateEnemies(float dt, std::map<unsigned int, Player>& players);
 	sf::Vector2f checkCollide(const sf::CircleShape& a);
-private:
 	bool collides(const sf::CircleShape& a, const sf::CircleShape& b);
+private:
 	static GameManager* instance; 
 	GameManager() = default;
 	int score = 0;

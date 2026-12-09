@@ -1,3 +1,4 @@
+#include <iostream>
 #include "VFXManager.h"
 #include "Effects/MuzzleFlash.h"
 #include "Effects/BulletImpact.h"
@@ -7,19 +8,38 @@
 void VFXManager::update(float dt) {
 	particles.update(dt);
 	spawn.update(dt);
+	death.update(dt);
 }
 
 void VFXManager::draw(sf::RenderWindow& window) {
 	particles.draw(window);
 	spawn.draw(window);
+	death.draw(window);
+}
+
+void VFXManager::playMuzzleFlash(sf::Vector2f pos, sf::Vector2f dir)
+{
+	std::cout << "MuzzleFlash called" << std::endl;
+}
+
+void VFXManager::playBulletImpact(sf::Vector2f pos, sf::Vector2f normal)
+{
+	std::cout << "BulletImpact called" << std::endl;
+}
+
+void VFXManager::playExplosion(sf::Vector2f pos, sf::Color color)
+{
+	std::cout << "Explosion called" << std::endl;
+	death.start(pos, color);
 }
 
 void VFXManager::playSpawn(sf::Vector2f pos, sf::Color color) {
+	std::cout << "Spawn called" << std::endl;
 	spawn.start(pos, color);
 }
 
-bool VFXManager::PlayerVisible() const {
-	return spawn.playerVisible();
+bool VFXManager::isBurstFinished() const {
+	return spawn.isBurstFinished();
 }
 
 float VFXManager::playerScale() const {

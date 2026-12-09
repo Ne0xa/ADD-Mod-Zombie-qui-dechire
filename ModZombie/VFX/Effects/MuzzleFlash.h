@@ -1,6 +1,4 @@
 #pragma once
+#include "../ParticleSystem.h"
 
-class MuzzleFlash
-{
-};
-
+void muzzleFlash(ParticleSystem& ps, sf::Vector2f pos, sf::Vector2f dir);

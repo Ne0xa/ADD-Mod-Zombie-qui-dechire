@@ -1,7 +1,8 @@
 #pragma once
 #include <SFML/Graphics.hpp>
 #include "ParticleSystem.h"
-#include "Effects/Spawn.h"
+#include "Effects/VFXSpawn.h"
+#include "Effects/Explosion.h"
 
 class VFXManager
 {
@@ -12,15 +13,14 @@ public:
 	void playMuzzleFlash(sf::Vector2f pos, sf::Vector2f dir);
 	void playBulletImpact(sf::Vector2f pos, sf::Vector2f normal);
 	void playExplosion(sf::Vector2f pos, sf::Color color);
-	void playPlayerDeath(sf::Vector2f pos, sf::Color color);
 
 	void playSpawn(sf::Vector2f pos, sf::Color color);
-	bool PlayerVisible() const;
+	bool isBurstFinished() const;
 	float playerScale() const;
 
 private:
 	ParticleSystem particles;
-	Spawn spawn;
-
+	VFXSpawn spawn;
+	Explosion death;
 };
 

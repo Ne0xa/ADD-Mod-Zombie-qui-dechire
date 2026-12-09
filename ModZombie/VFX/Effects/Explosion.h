@@ -14,8 +14,8 @@ private:
 	static const int NB_CIRCLES = 5;
 	sf::CircleShape _circleShapes[NB_CIRCLES];
 	sf::Vector2f _position;
-	float _circlesSize;
-	float _circlesDistance;
-	float _duration;
+	float _circlesSize = 10.f;
+	float _circlesDistance = 80.f;
+	float _duration = 0.5f;
 	float _timer = 0.f;
 };

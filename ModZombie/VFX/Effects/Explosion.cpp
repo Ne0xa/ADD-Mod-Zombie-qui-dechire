@@ -4,6 +4,8 @@
 Explosion::Explosion(float distance, float size, float duration) : 
 	_circlesDistance(distance), _circlesSize(size), _duration(duration)
 {
+	_timer = _duration;
+
 	for (int i = 0; i < NB_CIRCLES; i++) {
 		_circleShapes[i].setRadius(size);
 		_circleShapes[i].setOrigin({ size, size });
@@ -23,6 +25,8 @@ void Explosion::start(sf::Vector2f pos, sf::Color color)
 }
 
 void Explosion::update(float dt) {
+	if (_timer >= _duration) return;
+
 	_timer += dt;
 	float percent = _timer / _duration;
 	percent = std::clamp(percent, 0.f, 1.f);
@@ -37,7 +41,7 @@ void Explosion::update(float dt) {
 		shape.setPosition(position);
 
 		sf::Color color = shape.getFillColor();
-		color.a = static_cast<std::uint8_t>(1.f - percent) * 255;
+		color.a = static_cast<std::uint8_t>((1.f - percent) * 255.f);
 		shape.setFillColor(color);
 		shape.setScale({ 1.f - percent, 1.f - percent });
 
@@ -47,7 +51,7 @@ void Explosion::update(float dt) {
 
 void Explosion::draw(sf::RenderWindow& window)
 {
-	if (_timer > _duration) return;
+	if (_timer >= _duration) return;
 	for (sf::CircleShape& shape : _circleShapes) {
 		window.draw(shape);
 	}

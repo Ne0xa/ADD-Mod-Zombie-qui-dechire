@@ -14,7 +14,7 @@ public:
 	//void playMuzzleFlash(sf::Vector2f pos, sf::Vector2f dir);
 	//void playBulletImpact(sf::Vector2f pos, sf::Vector2f normal);
 	void playExplosion(sf::Vector2f pos, sf::Color color);
-	//void playPlayerHit(sf::Vector2f pos, sf::Color color);
+	void playPlayerHit();
 
 	void playSpawn(sf::Vector2f pos, sf::Color color);
 	bool isBurstFinished() const;
@@ -25,7 +25,8 @@ public:
 private:
 	ParticleSystem particles;
 	VFXSpawn spawn;
-	Explosion death;
+	Explosion death{ 80.f, 10.f, 0.5f };
+	PlayerHit hit{ sf::Vector2f(1280.f, 720.f), 0.3f };
 	static VFXManager* instance;
 };
 

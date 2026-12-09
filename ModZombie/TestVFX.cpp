@@ -57,14 +57,13 @@ int main()
 
 				// 4 : Mort enemie
 				if (key->code == sf::Keyboard::Key::Num4)
-					vfx->playExplosion(mouse, sf::Color(80, 200, 255));
+					vfx->playExplosion(mouse, sf::Color::Red);
 
-				//// 5 : Player Hit
-				//if (key->code == sf::Keyboard::Key::Num5)
-				//{
-				//	vfx.playPlayerHit(mouse, sf::Color::Red);
-				//	playerExists = false;
-				//}
+				// 5 : Player Hit
+				if (key->code == sf::Keyboard::Key::Num5)
+				{
+					vfx->playPlayerHit();
+				}
 			}
 		}
 

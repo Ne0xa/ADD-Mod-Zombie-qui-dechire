@@ -6,6 +6,7 @@ enum class EnemiType
     Tank,
     Fast,
     Small,
+    Boss,
 };
 
 class Ennemi 
@@ -26,6 +27,7 @@ public:
     void move(sf::Vector2f offset) {shape.move(offset); }
     EnemiType _type;
     static void spawnEnnemi(sf::Vector2f position, EnemiType type = EnemiType::Zombie);
+    bool isBoss = false;
 private:
     float speed = 80.f;    
 };

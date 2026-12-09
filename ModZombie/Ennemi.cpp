@@ -26,14 +26,15 @@ Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
         speed = 400.f;
         hp = 30.f;
         scoreReward = 30.f;
+       
         break;
 
-    case EnemiType::Zombie:
-    default:
-        radius = 30.f;
-        color = sf::Color::Green;
-        speed = 120.f;
-        hp = 150.f;
+    case EnemiType::Boss:
+        radius = 540.f;
+        color = sf::Color::Magenta;
+        speed = 15.f;
+        hp = 3000.f;
+        isBoss = true;
         break;
 
     case EnemiType::Small:
@@ -42,6 +43,14 @@ Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
         speed = 250.f;
         hp = 100.f;
         scoreReward = 10.f;
+        break;
+
+    case EnemiType::Zombie:
+    default:
+        radius = 30.f;
+        color = sf::Color::Green;
+        speed = 120.f;
+        hp = 150.f;
         break;
     }
     
@@ -60,6 +69,15 @@ Ennemi::~Ennemi()
 }
 
 void Ennemi::update(float dt, const sf::Vector2f& positionJoueur) {
+    if (isBoss)
+    {
+        shape.move({ -speed * dt, 0.f });
+
+        if (shape.getPosition().x < -shape.getRadius() * 2.f)
+            hp = 0;
+
+        return;
+    }
     sf::Vector2f direction = positionJoueur - shape.getPosition();
     float longueur = std::sqrt(direction.x * direction.x + direction.y * direction.y);
 

@@ -20,7 +20,7 @@ int main()
     std::list<Ennemi> enemies;
 
     int hp = 5;
-
+    
     SpawnerManager spawnerManager(5.f);
     spawnerManager.addSpawner({ -100.f, -100.f });
     spawnerManager.addSpawner({ 960.f, -100.f });
@@ -34,8 +34,8 @@ int main()
     float spawnTimer = 0.f;
     float spawnCooldown = 3.f;
     int tankChance = 10;   
-    int fastChance = 5;
-    int smallChance = 75;
+    int fastChance = 10;
+    int smallChance = 50;
     float playerFactor = .5f;
    
     sf::Clock clock;
@@ -156,14 +156,15 @@ int main()
                 }
             }
         }
-
-        if (!players.empty())
+       
+        if (!players.empty()&& !GameManager::getInstance()->isBossAlive())
         {
+            
             spawnerManager.update(dt);
             spawnTimer += dt;
 
             
-            float currentCooldown = spawnCooldown / (1.f + (players.size() - 1* playerFactor));
+            float currentCooldown = spawnCooldown / (.5f + (players.size() - 1* playerFactor));
 
             if (spawnTimer >= currentCooldown)
             {
@@ -182,6 +183,8 @@ int main()
                     spawnTimer = 0.f;
                 }
             }
+
+
         }
 
         window.clear();

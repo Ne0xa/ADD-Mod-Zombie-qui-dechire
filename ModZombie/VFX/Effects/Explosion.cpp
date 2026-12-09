@@ -1,11 +1,12 @@
 #include "Explosion.h"
 #include <SFML/Graphics.hpp>
 
-Explosion::Explosion(int nbCircles, float distance, float size, float duration) : 
-	_nbCircles(nbCircles), _circlesDistance(distance), _circlesSize(size), _duration(duration)
+Explosion::Explosion(float distance, float size, float duration) : 
+	_circlesDistance(distance), _circlesSize(size), _duration(duration)
 {
-	for (int i = 0; i < nbCircles; i++) {
-
+	for (int i = 0; i < NB_CIRCLES; i++) {
+		_circleShapes[i].setRadius(size);
+		_circleShapes[i].setOrigin({ size, size });
 	}
 }
 

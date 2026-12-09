@@ -57,10 +57,26 @@ void GameManager::update(float dt, sf::Vector2f v)
         std::remove_if(ennemis.begin(), ennemis.end(),
             [](const Ennemi& e) { return e.hp <= 0; }),
         ennemis.end());
+
+    if (score >= nextEventScore)
+    {
+        nextEventScore += 1000;
+
+        if (rand() % 2 == 0 && !isBossAlive()) {
+            ennemis.clear();
+            ennemis.emplace_back(sf::Vector2f(2100.f, 540.f), EnemiType::Boss);
+            bossSpawned = true;
+        }
+        else 
+        {
+            spawnWave();
+        }
+    }
 }
 
 void GameManager::updateEnemies(float dt, std::map<unsigned int, Player>& players)
 {
+
     if (players.empty()) return;
 
     for (Ennemi& enemy : ennemis)
@@ -122,6 +138,7 @@ bool GameManager::collides(const sf::CircleShape& a, const sf::CircleShape& b)
     return d.x * d.x + d.y * d.y <= r * r;
 }
 
+
 void GameManager::separateEnemies()
 {
     for (std::list<Ennemi>::iterator itA = ennemis.begin(); itA != ennemis.end(); ++itA)
@@ -132,7 +149,7 @@ void GameManager::separateEnemies()
         {
             Ennemi& a = *itA;
             Ennemi& b = *itB;
-
+            if (a.isBoss || b.isBoss) continue;
             sf::Vector2f diff = b.getPosition() - a.getPosition();
             float distance = std::sqrt(diff.x * diff.x + diff.y * diff.y);
             float minDistance = a.getRadius() + b.getRadius();
@@ -166,4 +183,33 @@ sf::Vector2f GameManager::checkCollide(const sf::CircleShape& a)
         }
     }
     return a.getPosition();
+}
+
+
+bool GameManager::isBossAlive()
+{
+    if (!bossSpawned) return false;
+    for (Ennemi& e : ennemis)
+        if (e.isBoss) {
+            return true;
+
+        }
+    return false;
+}
+
+void GameManager::spawnWave()
+{
+    for (int i = 0; i < 30; i++)
+    {
+        float x = 0.f;
+        float y = 0.f;
+        int side = rand() % 4;
+
+        if (side == 0) { x = (float)(rand() % 1920); y = -100.f; }
+        else if (side == 1) { x = (float)(rand() % 1920); y = -1180.f; }
+        else if (side == 2) { x = -100.f; y = (float)(rand() % 1000); }
+        else { x = 2020.f; y = (float)(rand() % 1000); }
+        ;
+        ennemis.emplace_back(sf::Vector2f(x, y), EnemiType::Zombie);
+    }
 }

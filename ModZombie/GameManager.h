@@ -18,13 +18,18 @@ public:
 	void separateEnemies();
 	void updateEnemies(float dt, std::map<unsigned int, Player>& players);
 	sf::Vector2f checkCollide(const sf::CircleShape& a);
+	bool isBossAlive();
+
 private:
 	bool collides(const sf::CircleShape& a, const sf::CircleShape& b);
 	static GameManager* instance; 
 	GameManager() = default;
-	int score = 0;
+	int score = 980;
 	bool hasUpdated = false;
 	float targetTime = 5.f;
 	sf::Vector2f targetPosition{ 960.f, 540.f };
+	bool bossSpawned = false;
+	int nextEventScore = 1000;
+	void spawnWave();
 };
 

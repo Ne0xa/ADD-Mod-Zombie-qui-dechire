@@ -88,7 +88,7 @@ public:
 	float dmg = 30;
 private:
 	sf::Vector2f bulletOffset = sf::Vector2f({15.f, 14.f});
-	float cd = 2;
+	float cd = 0.75;
 	sf::Vector2f scale;
 	sf::Vector2f WeaponOffset;
 };

@@ -46,11 +46,7 @@ int main()
 					playerExists = true;
 					vfx->playSpawn(mouse, sf::Color(80, 200, 255));
 				}
-
-				//// 2 : muzzle flash
-				//if (key->code == sf::Keyboard::Key::Num2)
-				//	vfx.playMuzzleFlash(mouse, sf::Vector2f(1.f, 0.f));
-
+				
 				//// 3 : impact
 				//if (key->code == sf::Keyboard::Key::Num3)
 				//	vfx.playBulletImpact(mouse, sf::Vector2f(1.f, 0.f));

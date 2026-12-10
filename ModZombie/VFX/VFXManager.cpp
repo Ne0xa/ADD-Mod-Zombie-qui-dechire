@@ -1,6 +1,5 @@
 #include <iostream>
 #include "VFXManager.h"
-#include "Effects/MuzzleFlash.h"
 #include "Effects/BulletImpact.h"
 #include "Effects/Explosion.h"
 
@@ -18,10 +17,6 @@ void VFXManager::draw(sf::RenderWindow& window) {
 	hit.draw(window);
 }
 
-//void VFXManager::playMuzzleFlash(sf::Vector2f pos, sf::Vector2f dir)
-//{
-//	std::cout << "MuzzleFlash called" << std::endl;
-//}
 //
 //void VFXManager::playBulletImpact(sf::Vector2f pos, sf::Vector2f normal)
 //{

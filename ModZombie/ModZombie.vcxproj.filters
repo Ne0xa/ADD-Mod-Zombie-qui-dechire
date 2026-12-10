@@ -10,13 +10,11 @@
     <ClCompile Include="VFX\Effects\Death.cpp" />
     <ClCompile Include="VFX\Effects\Explosion.cpp" />
     <ClCompile Include="VFX\Effects\MuzzleFlash.cpp" />
-    <ClCompile Include="VFX\Effects\VFXSpawn.cpp" />
+    <ClCompile Include="VFX\Effects\Spawn.cpp" />
     <ClCompile Include="VFX\Particle.cpp" />
     <ClCompile Include="VFX\ParticleSystem.cpp" />
     <ClCompile Include="weapon.cpp" />
     <ClCompile Include="Spawner.cpp" />
-    <ClCompile Include="VFX\VFXManager.cpp" />
-    <ClCompile Include="TestVFX.cpp" />
     <ClCompile Include="UIManager.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -29,7 +27,7 @@
     <ClInclude Include="VFX\Effects\Death.h" />
     <ClInclude Include="VFX\Effects\Explosion.h" />
     <ClInclude Include="VFX\Effects\MuzzleFlash.h" />
-    <ClInclude Include="VFX\Effects\VFXSpawn.h" />
+    <ClInclude Include="VFX\Effects\Spawn.h" />
     <ClInclude Include="VFX\Particle.h" />
     <ClInclude Include="VFX\ParticleSystem.h" />
     <ClInclude Include="VFX\VFXManager.h" />

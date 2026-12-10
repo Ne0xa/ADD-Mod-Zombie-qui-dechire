@@ -1,8 +1,6 @@
 #pragma once
 #include <SFML/Graphics.hpp>
 
-//const float PI = 3.14f;
-
 float randomFloat(float a, float b);
 
 enum ParticleShape {

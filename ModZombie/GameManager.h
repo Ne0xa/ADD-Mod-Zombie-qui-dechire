@@ -24,12 +24,13 @@ public:
 private:
 	static GameManager* instance; 
 	GameManager() = default;
-	int score = 980;
+	int score = 0;
 	bool hasUpdated = false;
 	float targetTime = 5.f;
 	sf::Vector2f targetPosition{ 960.f, 540.f };
 	bool bossSpawned = false;
 	int nextEventScore = 1000;
 	void spawnWave();
+
 };
 

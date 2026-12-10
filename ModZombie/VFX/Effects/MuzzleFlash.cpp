@@ -1,2 +1,5 @@
-#include "MuzzleFlash.h"
-
+//#include "MuzzleFlash.h"
+//
+//void muzzleFlash(ParticleSystem& ps, sf::Vector2f pos, sf::Vector2f dir)
+//{
+//}

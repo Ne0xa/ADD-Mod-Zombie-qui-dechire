@@ -23,7 +23,7 @@ void Shotgun::shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin,
         sf::Vector2f spawnPos = parentOrigin + bulletOffset.rotatedBy(dir);
         for (int i = 0; i < 5; i++) 
         {
-            float offset = (std::rand() % 61) - 30;
+            float offset = (std::rand() % 31) - 15;
             Bullet::createBullet(dir + sf::degrees(offset), 900.f, spawnPos, dmg);
 
         }

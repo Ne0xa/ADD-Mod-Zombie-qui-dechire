@@ -89,6 +89,42 @@ void Ennemi::update(float dt, const sf::Vector2f& positionJoueur) {
 
 void Ennemi::draw(sf::RenderWindow& window) {
     window.draw(shape);
+
+    if (!isBoss) return;
+
+    sf::Vector2f c = shape.getPosition();
+    float r = shape.getRadius();
+
+    float eyeRadius = r * 0.22f;
+    float pupilRadius = eyeRadius * 0.5f;
+    float eyeOffsetX = r * 0.38f;
+    float eyeOffsetY = -r * 0.15f;
+
+    for (int side = -1; side <= 1; side += 2) {
+
+        sf::Vector2f eyePos(c.x + side * eyeOffsetX, c.y + eyeOffsetY);
+
+        sf::CircleShape eye(eyeRadius);
+        eye.setFillColor(sf::Color::White);
+        eye.setOrigin({ eyeRadius , eyeRadius });
+        eye.setPosition(eyePos);
+        window.draw(eye);
+
+        sf::CircleShape pupil(pupilRadius);
+        pupil.setFillColor(sf::Color::Red);
+        pupil.setOrigin({ pupilRadius, pupilRadius });
+        pupil.setPosition({ eyePos.x - eyeRadius * 0.3f, eyePos.y });
+        window.draw(pupil);
+
+        sf::RectangleShape brow({ eyeRadius * 2.6f, r * 0.07f });
+        brow.setFillColor(sf::Color::Black);
+        brow.setOrigin({ eyeRadius * 1.3f, r *0.035f });
+        brow.setPosition({ eyePos.x, eyePos.y - eyeRadius * 1.1f});
+        brow.setRotation(sf::degrees(side * -25.f));
+        window.draw(brow);
+       
+
+    }
 }
 
 sf::Vector2f Ennemi::getPosition() const {

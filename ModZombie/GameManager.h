@@ -2,6 +2,8 @@
 #include <list>
 #include <map>
 #include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
+
 class Bullet;
 class Ennemi;
 class Player;
@@ -21,10 +23,14 @@ public:
 	bool isBossAlive();
 
 	bool collides(const sf::CircleShape& a, const sf::CircleShape& b);
+	sf::SoundBuffer buffer;
+	std::vector<sf::Sound> sounds;
 private:
+
+
 	static GameManager* instance; 
 	GameManager() = default;
-	int score = 980;
+	int score = 0;
 	bool hasUpdated = false;
 	float targetTime = 5.f;
 	sf::Vector2f targetPosition{ 960.f, 540.f };

@@ -16,6 +16,11 @@ GameManager* GameManager::getInstance()
     if (instance == nullptr) 
     {
         instance = new GameManager;
+
+        instance->buffer.loadFromFile("SFX/Bruit de zombie qui meurt.mp3");
+        
+        for (int i = 0; i < 8; ++i)
+            instance->sounds.emplace_back(instance->buffer);
     }
     return instance;
 }
@@ -29,20 +34,39 @@ void GameManager::update(float dt, sf::Vector2f v)
 
 
 
-    for (Bullet &bullet : balles) {
-        for (Ennemi &ennemi : ennemis) {
-            if (collides(bullet.shape, ennemi.shape)) 
+    for (Bullet& bullet : balles) {
+        if (!bullet.alive) continue;                
+
+        for (Ennemi& ennemi : ennemis) {
+            if (ennemi.hp <= 0) continue;           
+
+            if (collides(bullet.shape, ennemi.shape))
             {
                 ennemi.takeDamage(bullet.dmg);
-                bullet.alive = false;   
-                
-                    if (ennemi.hp <= 0) 
+                bullet.alive = false;
+
+                if (ennemi.hp <= 0)
+                {
+                    VFXManager::getManager()->playExplosion(ennemi.shape.getPosition(), sf::Color::Red);
+
+                    float pitch = 0.9f + (std::rand() % 21) / 100.f;
+
+                    sf::Sound* chosen = &sounds.front();
+                    for (auto& s : sounds)
                     {
-                        VFXManager::getManager()->playExplosion(ennemi.shape.getPosition(), sf::Color::Red);
-                        score += ennemi.scoreReward;
-                        hasUpdated = false;
+                        if (s.getStatus() != sf::SoundSource::Status::Playing)
+                        {
+                            chosen = &s;
+                            break;                   
+                        }
                     }
-                break;                  
+                    chosen->setPitch(pitch);
+                    chosen->play();
+
+                    score += ennemi.scoreReward;
+                    hasUpdated = false;
+                }
+                break;
             }
         }
     }
@@ -113,10 +137,11 @@ void GameManager::draw(sf::RenderWindow& window)
         enemy.draw(window);
     std::string next;
 
-    if (score < 300)  next = "Shotgun : 300";
+    if      (score < 300)  next = "Shotgun : 300";
     else if (score < 800)  next = "MP5 : 800";
     else if (score < 1500) next = "AR : 1500";
-    else if (score < 2500) next = "Minigun : 2500";
+    else if (score < 2500) next = "Tambour : 2500";
+    else if (score < 5000) next = "Minigun : 5000";
     else                   next = "Toutes les armes débloquées";
 
 

@@ -8,12 +8,26 @@
 #include "Spawner.h"
 #include"UIManager.h"
 #include "VFX/VFXManager.h"
+#include <SFML/Audio.hpp>
 
 int main()
 {
     srand((unsigned int)time(nullptr));
     sf::RenderWindow window(sf::VideoMode({ 1920, 1080 }), "ModZombie", sf::State::Windowed);
     window.setFramerateLimit(60);
+    sf::SoundBuffer ost("SFX/Music.mp3");
+    sf::Sound sound(ost);
+    sound.setVolume(40);
+    sound.play();
+    std::list <sf::SoundBuffer> buffer;
+    std::vector<sf::Sound> sounds;
+    for (int i = 1; i <= 3; i++)
+    {
+        buffer.emplace_back();
+
+        if (buffer.back().loadFromFile("SFX/Aie " + std::to_string(i) + ".mp3"))
+            sounds.emplace_back(buffer.back());
+    }
 
     std::vector<std::unique_ptr<Weapon>> availableGuns;
    
@@ -117,6 +131,12 @@ int main()
                 VFXManager::getManager()->playPlayerHit();
                 UIManager::getInstance()->hp.pop_back();
                 hp--;
+
+
+                int randomIndex = rand() % sounds.size();
+                sounds[randomIndex].play();
+
+
             }
         }
 
@@ -150,9 +170,16 @@ int main()
                         {
                             if (player.availableGuns.size() < 5)
                             {
-                                player.availableGuns.push_back(std::make_unique<Minigun>(player.color, player.shape.getOrigin()));
+                                player.availableGuns.push_back(std::make_unique<Tambour>(player.color, player.shape.getOrigin()));
                             }
+                            if (i >= 500)
+                            {
+                                if (player.availableGuns.size() < 6)
+                                {
+                                    player.availableGuns.push_back(std::make_unique<Minigun>(player.color, player.shape.getOrigin()));
+                                }
 
+                            }
                         }
                     }
 

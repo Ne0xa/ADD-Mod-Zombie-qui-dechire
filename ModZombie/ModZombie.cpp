@@ -7,6 +7,7 @@
 #include "GameManager.h"
 #include "Spawner.h"
 #include"UIManager.h"
+#include "VFX/VFXManager.h"
 
 int main()
 {
@@ -61,6 +62,7 @@ int main()
                 else 
                 {
                     players.try_emplace(pressed->joystickId, pressed->joystickId);
+                    VFXManager::getManager()->playSpawn(sf::Vector2f({ 1920 / 2,1080 / 2 }), sf::Color::White);
                 }
             }
             if (const auto* pressed = event->getIf<sf::Event::JoystickButtonReleased>()) // Si bouton
@@ -112,6 +114,7 @@ int main()
                 player.lerp = 0.f;
                 player.kbOrigin = player.getPosition();
                 player.kbAim = player.kbOrigin + away * 250.f;      
+                VFXManager::getManager()->playPlayerHit();
                 UIManager::getInstance()->hp.pop_back();
                 hp--;
             }
@@ -190,9 +193,10 @@ int main()
         window.clear();
         for (auto& [id, player] : players)
             player.draw(window);
+        VFXManager::getManager()->draw(window);
+        VFXManager::getManager()->update(dt);
         GameManager::getInstance()->draw(window);
         window.display();
-
 
 
 

@@ -24,9 +24,9 @@ public:
 
 private:
 	ParticleSystem particles;
-	VFXSpawn spawn;
+	VFXSpawn* spawn = new VFXSpawn;
 	Explosion death{ 80.f, 10.f, 0.5f };
-	PlayerHit hit{ sf::Vector2f(1280.f, 720.f), 0.3f };
+	PlayerHit hit{ sf::Vector2f(1920.f, 1080.f), 0.3f };
 	static VFXManager* instance;
 };
 

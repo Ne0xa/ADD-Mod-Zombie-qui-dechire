@@ -161,11 +161,9 @@
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Spawner.cpp" />
     <ClCompile Include="UIManager.cpp" />
-    <ClCompile Include="TestVFX.cpp" />
     <ClCompile Include="VFX\Effects\BulletImpact.cpp" />
     <ClCompile Include="VFX\Effects\VFXPlayerHit.cpp" />
     <ClCompile Include="VFX\Effects\Explosion.cpp" />
-    <ClCompile Include="VFX\Effects\MuzzleFlash.cpp" />
     <ClCompile Include="VFX\Effects\VFXSpawn.cpp" />
     <ClCompile Include="VFX\Particle.cpp" />
     <ClCompile Include="VFX\ParticleSystem.cpp" />
@@ -182,7 +180,6 @@
     <ClInclude Include="VFX\Effects\BulletImpact.h" />
     <ClInclude Include="VFX\Effects\VFXPlayerHit.h" />
     <ClInclude Include="VFX\Effects\Explosion.h" />
-    <ClInclude Include="VFX\Effects\MuzzleFlash.h" />
     <ClInclude Include="VFX\Effects\VFXSpawn.h" />
     <ClInclude Include="VFX\Particle.h" />
     <ClInclude Include="VFX\ParticleSystem.h" />

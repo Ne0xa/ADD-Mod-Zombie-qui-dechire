@@ -7,6 +7,7 @@
 #include "UIManager.h"
 #include <cmath>
 #include "Player.h"
+#include "VFX/VFXManager.h"
 
 GameManager* GameManager::instance = nullptr;
 
@@ -37,6 +38,7 @@ void GameManager::update(float dt, sf::Vector2f v)
                 
                     if (ennemi.hp <= 0) 
                     {
+                        VFXManager::getManager()->playExplosion(ennemi.shape.getPosition(), sf::Color::Red);
                         score += ennemi.scoreReward;
                         hasUpdated = false;
                     }

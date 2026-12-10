@@ -3,6 +3,7 @@
 #include <cmath>
 #include "GameManager.h"
 #include <iostream>
+#include "VFX/VFXManager.h"
 
 Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
 {
@@ -65,7 +66,6 @@ Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
 
 Ennemi::~Ennemi()
 {
-    
 }
 
 void Ennemi::update(float dt, const sf::Vector2f& positionJoueur) {

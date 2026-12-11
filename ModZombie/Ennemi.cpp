@@ -25,7 +25,7 @@ Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
 
     case EnemiType::Fast:
         radius = 20.f;
-        color = sf::Color::Yellow;
+        color = sf::Color(173, 255, 47);
         speed = 400.f;
         hp = 30.f;
         scoreReward = 30.f;
@@ -46,26 +46,36 @@ Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
             sounds.back().play();
         }
         break;
+    case EnemiType::Muk:
+        radius = 45.f;
+        color = sf::Color(70, 70, 70);
+        speed = 302.f;
+        hp = 1000.f;
+        isBoss = true;
+        isMuk = true;
+        name = "Muk le Mutant";
+        break;
 
     case EnemiType::Small:
         radius = 15.f;
         color = sf::Color::Blue;
         speed = 250.f;
-        hp = 100.f;
+        hp = 60.f;
         scoreReward = 10.f;
         break;
 
     case EnemiType::Zombie:
     default:
         radius = 30.f;
-        color = sf::Color(0,122,0);
+        color = sf::Color(0, 225, 0);
         speed = 120.f;
-        hp = 150.f;
+        hp = 100.f;
         break;
 
     }
+    isMuk = (type == EnemiType::Muk);
     maxHp = hp;
-
+    
     
     shape.setRadius(radius);
     shape.setFillColor(color);
@@ -78,7 +88,8 @@ Ennemi::~Ennemi()
 }
 
 void Ennemi::update(float dt, const sf::Vector2f& positionJoueur) {
-    if (isBoss)
+    
+    if (isBoss && !isMuk)
     {
         shape.move({ -speed * dt, 0.f });
 
@@ -87,19 +98,98 @@ void Ennemi::update(float dt, const sf::Vector2f& positionJoueur) {
 
         return;
     }
+
+    
+    if (isMuk)
+    {
+        for (size_t i = 0; i < trail.size(); )
+        {
+            trail[i].life -= dt;
+            if (trail[i].life <= 0.f)
+                trail.erase(trail.begin() + i);
+            else
+                i++;
+        }
+        sf::Vector2f direction = positionJoueur - shape.getPosition();
+        float length = std::sqrt(direction.x * direction.x + direction.y * direction.y);
+
+        if (length > 1.f)
+        {
+            direction /= length;
+            shape.move(direction * speed * dt);
+
+            teleportTimer += dt;
+            if (teleportTimer >= 2.f)
+            {
+                teleportTimer = 0.f;
+
+                sf::Vector2f side(-direction.y, direction.x);
+                if (rand() % 2 == 0)
+                    side = -side;
+
+                sf::Vector2f startPos = shape.getPosition();
+                sf::Vector2f jump = side * 250.f;
+                for (int i = 0; i < 8; i++)
+                {
+                    Trail g;
+                    g.position = startPos + jump * (i / 8.f);
+                    g.life = 0.4f;
+                    trail.push_back(g);
+                }
+
+                shape.move(side * 250.f);
+
+                sf::Vector2f p = shape.getPosition();
+                if (p.x < 0.f) p.x = 0.f;
+                if (p.x > 1920.f) p.x = 1920.f;
+                if (p.y < 0.f) p.y = 0.f;
+                if (p.y > 1080.f) p.y = 1080.f;
+                shape.setPosition(p);
+            }
+        }
+        return;
+    }
+
+    
     sf::Vector2f direction = positionJoueur - shape.getPosition();
     float longueur = std::sqrt(direction.x * direction.x + direction.y * direction.y);
 
-    if (longueur > 1.f) {                
-        direction /= longueur;           
+    if (longueur > 1.f) {
+        direction /= longueur;
         shape.move(direction * speed * dt);
     }
 }
-
 void Ennemi::draw(sf::RenderWindow& window) {
+
+    for (size_t i = 0; i < trail.size(); i++)
+    {
+        float ratio = trail[i].life / 0.4f;   
+
+        sf::CircleShape ghost(shape.getRadius() * ratio);
+        ghost.setOrigin({ ghost.getRadius(), ghost.getRadius() });
+        ghost.setPosition(trail[i].position);
+        ghost.setFillColor(sf::Color(70, 70, 70, (std::uint8_t)(150 * ratio)));
+        window.draw(ghost);
+    }
     window.draw(shape);
 
     if (!isBoss) return;
+
+    if (isMuk)
+    {
+        
+        sf::Vector2f wc = shape.getPosition();
+        float wr = shape.getRadius();
+
+        sf::RectangleShape glasses({ wr * 1.4f, wr * 0.3f });
+        glasses.setFillColor(sf::Color::Black);
+        glasses.setOutlineColor(sf::Color::White);
+        glasses.setOutlineThickness(2.f);
+        glasses.setOrigin({ wr * 0.7f, wr * 0.15f });
+        glasses.setPosition({ wc.x, wc.y - wr * 0.2f });
+        window.draw(glasses);
+        return;   
+    }
 
     sf::Vector2f c = shape.getPosition();
     float r = shape.getRadius();

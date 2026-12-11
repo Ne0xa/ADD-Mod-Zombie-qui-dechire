@@ -47,6 +47,12 @@ void GameManager::update(float dt, sf::Vector2f v)
 
             if (collides(bullet.shape, ennemi.shape) && (bullet.lastHit != &ennemi))
             {
+                if (ennemi.isMuk && rand() % 2 == 0)
+                {
+                    bullet.alive = false;        
+                    ennemi.teleportTimer = 15.f; 
+                    break;
+                }
                 VFXManager::getManager()->playBulletImpact(bullet.shape.getPosition(),sf::Color::Yellow );
                 ennemi.takeDamage(bullet.dmg);
                 ScreenShaker::shakeStart(5.f, 0.2f, 0.05f);
@@ -99,12 +105,21 @@ void GameManager::update(float dt, sf::Vector2f v)
     {
         nextEventScore += 1000;
 
-        if (rand() % 2 == 0 && !isBossAlive()) {
+        int roll = rand() % 3;
+
+        if (roll == 0 && !isBossAlive())
+        {
             ennemis.clear();
-            ennemis.emplace_back(sf::Vector2f(2250.f, 540.f), EnemiType::Boss);
+            ennemis.emplace_back(sf::Vector2f(2400.f, 540.f), EnemiType::Boss);
             bossSpawned = true;
         }
-        else 
+        else if (roll == 1 && !isBossAlive())
+        {
+            ennemis.clear();
+            ennemis.emplace_back(sf::Vector2f(1800.f, 540.f), EnemiType::Muk);
+            bossSpawned = true;
+        }
+        else
         {
             spawnWave();
         }
@@ -175,7 +190,7 @@ void GameManager::draw(sf::RenderWindow& window)
         fill.setFillColor(sf::Color(200, 0, 0));
         window.draw(fill);
 
-        sf::Text text(UIManager::getInstance()->font, "Zob le Zombie", 28);
+        sf::Text text(UIManager::getInstance()->font, enemy.name, 28);
         text.setFillColor(sf::Color::White);
         text.setOutlineColor(sf::Color::Red);
         text.setOutlineThickness(2.f);

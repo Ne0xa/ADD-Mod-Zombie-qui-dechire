@@ -1,6 +1,8 @@
 #pragma once
 #include <SFML/Graphics.hpp>
 
+class Ennemi;
+
 class Bullet {
 public:
 	sf::CircleShape shape;
@@ -12,4 +14,6 @@ public:
 	bool alive = true;
 	~Bullet();
 	Bullet(sf::Angle angle, float speed, sf::Vector2f StartPos, float _dmg);
+	bool destroyOnHit = true;
+	Ennemi* lastHit = nullptr;
 };

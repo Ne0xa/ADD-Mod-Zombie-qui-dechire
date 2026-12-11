@@ -3,8 +3,8 @@
 #include <map>
 #include <SFML/Graphics.hpp>
 #include <SFML/Audio.hpp>
+#include "bullet.h"
 
-class Bullet;
 class Ennemi;
 class Player;
 class GameManager

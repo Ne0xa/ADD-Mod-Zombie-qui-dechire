@@ -22,24 +22,20 @@ void VFXManager::draw(sf::RenderWindow& window) {
 
 void VFXManager::playBulletImpact(sf::Vector2f pos, sf::Color color)
 {
-	std::cout << "BulletImpact called" << std::endl;
 	impact.start(pos, color);
 }
 
 void VFXManager::playExplosion(sf::Vector2f pos, sf::Color color)
 {
-	std::cout << "Explosion called" << std::endl;
 	death.start(pos, color);
 }
 
 void VFXManager::playPlayerHit()
 {
-	std::cout << "PlayerHit called" << std::endl;
 	hit.start();
 }
 
 void VFXManager::playSpawn(sf::Vector2f pos, sf::Color color) {
-	std::cout << "Spawn called" << std::endl;
 	spawn->start(pos, color);
 }
 

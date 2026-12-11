@@ -236,3 +236,34 @@ private:
 	sf::Vector2f scale;
 	sf::Vector2f WeaponOffset;
 };
+
+
+
+class Sniper :public Weapon
+{
+public:
+	Sniper(sf::Color color, sf::Vector2f parentOrigin)
+		: Weapon({ 50.f, 4.f },
+			{ -5.f, 10.f },
+			3.f,
+			300.f,
+			color,
+			parentOrigin,
+			"SFX/Sniper.mp3")
+
+	{
+
+	};virtual void decrementCd(float dt) {
+		_cd -= dt;
+	};
+	void shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin, float dt) override;
+	sf::RectangleShape shape;
+	float _cd = 0.f;
+	float dmg = 300;
+
+private:
+	sf::Vector2f bulletOffset = sf::Vector2f({ 55.f, 12.f });
+	float cd = 3.f;
+	sf::Vector2f scale;
+	sf::Vector2f WeaponOffset;
+};

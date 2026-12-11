@@ -93,3 +93,15 @@ void Tambour::shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin,
     }
 }
 
+void Sniper::shoot(sf::Angle angle, sf::Color color, sf::Vector2f parentOrigin, float dt)
+{
+    if (_cd <= 0)
+    {
+        playShootSound();
+        _cd = cd;
+        sf::Angle dir = angle - sf::degrees(90.f);
+        sf::Vector2f spawnPos = parentOrigin + bulletOffset.rotatedBy(dir);
+        Bullet* b = Bullet::createBullet(dir, 1450.f, spawnPos, dmg);
+        b->destroyOnHit = false;
+    }
+}

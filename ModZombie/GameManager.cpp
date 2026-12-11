@@ -44,12 +44,12 @@ void GameManager::update(float dt, sf::Vector2f v)
         for (Ennemi& ennemi : ennemis) {
             if (ennemi.hp <= 0) continue;           
 
-            if (collides(bullet.shape, ennemi.shape))
+            if (collides(bullet.shape, ennemi.shape) && (bullet.lastHit != &ennemi))
             {
                 VFXManager::getManager()->playBulletImpact(bullet.shape.getPosition(),sf::Color::Yellow );
                 ennemi.takeDamage(bullet.dmg);
-                bullet.alive = false;
-
+                bullet.alive = !bullet.destroyOnHit;
+                bullet.lastHit = &ennemi;
                 if (ennemi.hp <= 0)
                 {
                     VFXManager::getManager()->playExplosion(ennemi.shape.getPosition(), sf::Color::Red);
@@ -185,8 +185,9 @@ void GameManager::draw(sf::RenderWindow& window)
     if      (score < 300)  next = "Shotgun : 300";
     else if (score < 800)  next = "MP5 : 800";
     else if (score < 1500) next = "AR : 1500";
-    else if (score < 2500) next = "Tambour : 2500";
-    else if (score < 5000) next = "Minigun : 5000";
+    else if (score < 2500) next = "Sniper : 2500";
+    else if (score < 5000) next = "Tambour : 5000";
+    else if (score < 7500) next = "Minigun : 7500";
     else                   next = "Toutes les armes débloquées";
 
 

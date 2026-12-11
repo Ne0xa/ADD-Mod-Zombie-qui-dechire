@@ -170,15 +170,22 @@ int main()
                         {
                             if (player.availableGuns.size() < 5)
                             {
-                                player.availableGuns.push_back(std::make_unique<Tambour>(player.color, player.shape.getOrigin()));
+                                player.availableGuns.push_back(std::make_unique<Sniper>(player.color, player.shape.getOrigin()));
                             }
-                            if (i >= 500)
+                            if (i >= 5000)
                             {
                                 if (player.availableGuns.size() < 6)
                                 {
-                                    player.availableGuns.push_back(std::make_unique<Minigun>(player.color, player.shape.getOrigin()));
+                                    player.availableGuns.push_back(std::make_unique<Tambour>(player.color, player.shape.getOrigin()));
                                 }
+                                if (i >= 7500)
+                                {
+                                    if (player.availableGuns.size() < 7)
+                                    {
+                                        player.availableGuns.push_back(std::make_unique<Minigun>(player.color, player.shape.getOrigin()));
+                                    }
 
+                                }
                             }
                         }
                     }

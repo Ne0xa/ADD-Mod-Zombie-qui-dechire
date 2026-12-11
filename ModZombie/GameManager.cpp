@@ -32,6 +32,12 @@ void GameManager::update(float dt, sf::Vector2f v)
         for (Ennemi &ennemi : ennemis) {
             if (collides(bullet.shape, ennemi.shape)) 
             {
+                if (ennemi.isHunter && rand() % 2 == 0)
+                {
+                    bullet.alive = false;        
+                    ennemi.teleportTimer = 15.f; 
+                    break;
+                }
                 ennemi.takeDamage(bullet.dmg);
                 bullet.alive = false;   
                 
@@ -62,12 +68,21 @@ void GameManager::update(float dt, sf::Vector2f v)
     {
         nextEventScore += 1000;
 
-        if (rand() % 2 == 0 && !isBossAlive()) {
+        int roll = rand() % 3;
+
+        if (roll == 0 && !isBossAlive())
+        {
             ennemis.clear();
-            ennemis.emplace_back(sf::Vector2f(2250.f, 540.f), EnemiType::Boss);
+            ennemis.emplace_back(sf::Vector2f(2200.f, 540.f), EnemiType::Boss);
             bossSpawned = true;
         }
-        else 
+        else if (roll == 1 && !isBossAlive())
+        {
+            ennemis.clear();
+            ennemis.emplace_back(sf::Vector2f(1800.f, 540.f), EnemiType::Hunter);
+            bossSpawned = true;
+        }
+        else
         {
             spawnWave();
         }
@@ -138,7 +153,7 @@ void GameManager::draw(sf::RenderWindow& window)
         fill.setFillColor(sf::Color(200, 0, 0));
         window.draw(fill);
 
-        sf::Text text(UIManager::getInstance()->font, "Zob le Zombie", 28);
+        sf::Text text(UIManager::getInstance()->font, enemy.name, 28);
         text.setFillColor(sf::Color::White);
         text.setOutlineColor(sf::Color::Red);
         text.setOutlineThickness(2.f);

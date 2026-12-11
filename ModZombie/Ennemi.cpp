@@ -22,7 +22,7 @@ Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
 
     case EnemiType::Fast:
         radius = 20.f;
-        color = sf::Color::Yellow;
+        color = sf::Color(173, 255, 47);
         speed = 400.f;
         hp = 30.f;
         scoreReward = 30.f;
@@ -31,31 +31,41 @@ Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
 
     case EnemiType::Boss:
         radius = 540.f;
-        color = sf::Color::Magenta;
+        color = sf::Color(57, 255, 20);               
         speed = 15.f;
         hp = 3000.f;
         isBoss = true;
+        break;
+    case EnemiType::Hunter:
+        radius = 45.f;
+        color = sf::Color(70, 70, 70);
+        speed = 200.f;
+        hp = 1000.f;
+        isBoss = true;
+        isHunter = true;
+        name = "Hunter";
         break;
 
     case EnemiType::Small:
         radius = 15.f;
         color = sf::Color::Blue;
         speed = 250.f;
-        hp = 100.f;
+        hp = 60.f;
         scoreReward = 10.f;
         break;
 
     case EnemiType::Zombie:
     default:
         radius = 30.f;
-        color = sf::Color::Green;
+        color = sf::Color(0, 2, 0);
         speed = 120.f;
-        hp = 150.f;
+        hp = 100.f;
         break;
 
     }
+    isHunter = (type == EnemiType::Hunter);
     maxHp = hp;
-
+    
     
     shape.setRadius(radius);
     shape.setFillColor(color);
@@ -69,7 +79,8 @@ Ennemi::~Ennemi()
 }
 
 void Ennemi::update(float dt, const sf::Vector2f& positionJoueur) {
-    if (isBoss)
+    
+    if (isBoss && !isHunter)
     {
         shape.move({ -speed * dt, 0.f });
 
@@ -78,19 +89,69 @@ void Ennemi::update(float dt, const sf::Vector2f& positionJoueur) {
 
         return;
     }
+
+    
+    if (isHunter)
+    {
+        sf::Vector2f direction = positionJoueur - shape.getPosition();
+        float length = std::sqrt(direction.x * direction.x + direction.y * direction.y);
+
+        if (length > 1.f)
+        {
+            direction /= length;
+            shape.move(direction * speed * dt);
+
+            teleportTimer += dt;
+            if (teleportTimer >= 2.f)
+            {
+                teleportTimer = 0.f;
+
+                sf::Vector2f side(-direction.y, direction.x);
+                if (rand() % 2 == 0)
+                    side = -side;
+
+                shape.move(side * 250.f);
+
+                sf::Vector2f p = shape.getPosition();
+                if (p.x < 0.f) p.x = 0.f;
+                if (p.x > 1920.f) p.x = 1920.f;
+                if (p.y < 0.f) p.y = 0.f;
+                if (p.y > 1080.f) p.y = 1080.f;
+                shape.setPosition(p);
+            }
+        }
+        return;
+    }
+
+    
     sf::Vector2f direction = positionJoueur - shape.getPosition();
     float longueur = std::sqrt(direction.x * direction.x + direction.y * direction.y);
 
-    if (longueur > 1.f) {                
-        direction /= longueur;           
+    if (longueur > 1.f) {
+        direction /= longueur;
         shape.move(direction * speed * dt);
     }
 }
-
 void Ennemi::draw(sf::RenderWindow& window) {
     window.draw(shape);
 
     if (!isBoss) return;
+
+    if (isHunter)
+    {
+        
+        sf::Vector2f wc = shape.getPosition();
+        float wr = shape.getRadius();
+
+        sf::RectangleShape glasses({ wr * 1.4f, wr * 0.3f });
+        glasses.setFillColor(sf::Color::Black);
+        glasses.setOutlineColor(sf::Color::White);
+        glasses.setOutlineThickness(2.f);
+        glasses.setOrigin({ wr * 0.7f, wr * 0.15f });
+        glasses.setPosition({ wc.x, wc.y - wr * 0.2f });
+        window.draw(glasses);
+        return;   
+    }
 
     sf::Vector2f c = shape.getPosition();
     float r = shape.getRadius();

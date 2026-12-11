@@ -7,6 +7,7 @@ enum class EnemiType
     Fast,
     Small,
     Boss,
+    Hunter,
 };
 
 class Ennemi 
@@ -29,6 +30,9 @@ public:
     static void spawnEnnemi(sf::Vector2f position, EnemiType type = EnemiType::Zombie);
     bool isBoss = false;
     float maxHp = 15000;
+    bool isHunter = false;
+    float teleportTimer = 0.f;
+    std::string name = "Hunter";
 private:
     float speed = 80.f;    
 };

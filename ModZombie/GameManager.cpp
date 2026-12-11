@@ -109,8 +109,14 @@ void GameManager::update(float dt, sf::Vector2f v)
 
         if (roll == 0 && !isBossAlive())
         {
+            
             ennemis.clear();
             ennemis.emplace_back(sf::Vector2f(2400.f, 540.f), EnemiType::Boss);
+
+            Ennemi& zob = ennemis.back();
+            zob.hp += 1000.f * (playerCount - 1) + score;
+            zob.maxHp = zob.hp;
+            std::cout << "Zob hp: " << zob.hp << " (players: " << playerCount << ")\n";
             bossSpawned = true;
         }
         else if (roll == 1 && !isBossAlive())
@@ -128,6 +134,10 @@ void GameManager::update(float dt, sf::Vector2f v)
 
 void GameManager::updateEnemies(float dt, std::map<unsigned int, Player>& players)
 {
+    if (!players.empty())
+    {
+        playerCount = (int)players.size();
+    }
 
     if (players.empty()) return;
 

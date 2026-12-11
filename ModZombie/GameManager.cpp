@@ -94,7 +94,7 @@ void GameManager::update(float dt, sf::Vector2f v)
 
         if (rand() % 2 == 0 && !isBossAlive()) {
             ennemis.clear();
-            ennemis.emplace_back(sf::Vector2f(2100.f, 540.f), EnemiType::Boss);
+            ennemis.emplace_back(sf::Vector2f(2250.f, 540.f), EnemiType::Boss);
             bossSpawned = true;
         }
         else 
@@ -128,6 +128,8 @@ void GameManager::updateEnemies(float dt, std::map<unsigned int, Player>& player
 
         enemy.update(dt, target);
     }
+
+   
 }
 
 void GameManager::draw(sf::RenderWindow& window)
@@ -139,6 +141,44 @@ void GameManager::draw(sf::RenderWindow& window)
 
     for (Ennemi& enemy : ennemis)
         enemy.draw(window);
+
+
+    for (Ennemi& enemy : ennemis)
+    {
+        if (!enemy.isBoss) continue;
+
+        float barWidth = 800.f;
+        float barHeight = 22.f;
+        float x = (1920.f - barWidth) / 2.f;
+        float y = 980.f;
+        float ratio = enemy.hp / enemy.maxHp;
+        if (ratio < 0.f) ratio = 0.f;
+        if (ratio > 1.f) ratio = 1.f;
+        
+        sf::RectangleShape background({ barWidth, barHeight });
+        background.setPosition({ x, y });
+        background.setFillColor(sf::Color(30, 0, 0));
+        background.setOutlineColor(sf::Color::White);
+        background.setOutlineThickness(3.f);
+        window.draw(background);
+
+     
+        sf::RectangleShape fill({ barWidth * ratio, barHeight });
+        fill.setPosition({ x, y });
+        fill.setFillColor(sf::Color(200, 0, 0));
+        window.draw(fill);
+
+        sf::Text text(UIManager::getInstance()->font, "Zob le Zombie", 28);
+        text.setFillColor(sf::Color::White);
+        text.setOutlineColor(sf::Color::Red);
+        text.setOutlineThickness(2.f);
+
+        sf::FloatRect b = text.getLocalBounds();
+        text.setOrigin({ b.position.x + b.size.x / 2.f, b.position.y + b.size.y });
+        text.setPosition({ 960.f, y - 10.f });
+
+        window.draw(text);
+    }
     std::string next;
 
     if      (score < 300)  next = "Shotgun : 300";
@@ -242,5 +282,6 @@ void GameManager::spawnWave()
         else { x = 2020.f; y = (float)(rand() % 1000); }
         ;
         ennemis.emplace_back(sf::Vector2f(x, y), EnemiType::Zombie);
+        ennemis.back().scoreReward = 5;
     }
 }

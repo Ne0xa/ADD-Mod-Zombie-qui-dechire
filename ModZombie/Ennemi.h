@@ -29,6 +29,7 @@ public:
     EnemiType _type;
     static void spawnEnnemi(sf::Vector2f position, EnemiType type = EnemiType::Zombie);
     bool isBoss = false;
+    float maxHp = 15000;
 private:
     sf::SoundBuffer buffer;
     std::vector<sf::Sound> sounds;

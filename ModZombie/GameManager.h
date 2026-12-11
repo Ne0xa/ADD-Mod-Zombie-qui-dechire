@@ -37,5 +37,6 @@ private:
 	bool bossSpawned = false;
 	int nextEventScore = 1000;
 	void spawnWave();
+
 };
 

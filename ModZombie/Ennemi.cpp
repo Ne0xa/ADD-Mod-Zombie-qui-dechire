@@ -58,9 +58,9 @@ Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
         speed = 120.f;
         hp = 150.f;
         break;
-    }
-    
 
+    }
+    maxHp = hp;
 
     
     shape.setRadius(radius);
@@ -123,12 +123,52 @@ void Ennemi::draw(sf::RenderWindow& window) {
 
         sf::RectangleShape brow({ eyeRadius * 2.6f, r * 0.07f });
         brow.setFillColor(sf::Color::Black);
-        brow.setOrigin({ eyeRadius * 1.3f, r *0.035f });
+        brow.setOrigin({ eyeRadius * 1.3f, r * 0.035f });
         brow.setPosition({ eyePos.x, eyePos.y - eyeRadius * 1.1f});
         brow.setRotation(sf::degrees(side * -25.f));
-        window.draw(brow);
-       
+        window.draw(brow);    
 
+       
+        float mouthWidth = r * 1.1f;
+        float mouthHeight = r * 0.35f;
+        sf::Vector2f mouthCenter(c.x, c.y + r * 0.45f);
+
+        sf::RectangleShape mouth({ mouthWidth, mouthHeight });
+        mouth.setFillColor(sf::Color(40, 0, 0));
+        mouth.setOrigin({ mouthWidth / 2.f, mouthHeight / 2.f });
+        mouth.setPosition(mouthCenter);
+        window.draw(mouth);
+
+       
+        int teethCount = 6;
+        float toothWidth = mouthWidth / teethCount;
+        float toothHeight = mouthHeight * 0.7f;
+
+        for (int i = 0; i < teethCount; i++)
+        {
+            float left = mouthCenter.x - mouthWidth / 2.f + i * toothWidth;
+            float top = mouthCenter.y - mouthHeight / 2.f;
+            float bottom = mouthCenter.y + mouthHeight / 2.f;
+
+            
+            sf::ConvexShape upper(3);
+            upper.setPoint(0, { left, top });
+            upper.setPoint(1, { left + toothWidth, top });
+            upper.setPoint(2, { left + toothWidth / 2.f, top + toothHeight });
+            upper.setFillColor(sf::Color(245, 245, 220));
+            window.draw(upper);
+
+            float lowLeft = left + toothWidth / 2.f;
+            if (i < teethCount - 1)
+            {
+                sf::ConvexShape lower(3);
+                lower.setPoint(0, { lowLeft, bottom });
+                lower.setPoint(1, { lowLeft + toothWidth, bottom });
+                lower.setPoint(2, { lowLeft + toothWidth / 2.f, bottom - toothHeight });
+                lower.setFillColor(sf::Color(245, 245, 220));
+                window.draw(lower);
+            }
+        }
     }
 }
 

@@ -67,7 +67,7 @@ public:
 	 Pistolet(sf::Color color, sf::Vector2f parentOrigin)
 		 : Weapon({ 10.f, 4.f }, 
 				  { 0.f, 10.f }, 
-			      1.5f,
+			      1.f,
 			      40.f,
 			      color, 
 			      parentOrigin, 
@@ -84,7 +84,7 @@ public:
 	float dmg = 40;
 private:
 	sf::Vector2f bulletOffset = sf::Vector2f({20.f, 12.f});
-	float cd = 1.5f;
+	float cd = 1.f;
 	sf::Vector2f scale;
 	sf::Vector2f WeaponOffset = sf::Vector2f({10,0});
 };

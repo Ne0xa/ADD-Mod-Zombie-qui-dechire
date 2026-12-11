@@ -46,6 +46,7 @@ void GameManager::update(float dt, sf::Vector2f v)
 
             if (collides(bullet.shape, ennemi.shape))
             {
+                VFXManager::getManager()->playBulletImpact(bullet.shape.getPosition(),sf::Color::Yellow );
                 ennemi.takeDamage(bullet.dmg);
                 bullet.alive = false;
 

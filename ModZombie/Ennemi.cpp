@@ -8,10 +8,8 @@
 
 Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
 {
-    buffer.loadFromFile("SFX/Boss très méchant.mp3");
+    buffer.loadFromFile("SFX/Muahaha.mp3");
 
-    for (int i = 0; i < 8; ++i)
-        sounds.emplace_back(buffer);
     float radius = 15.f;
     sf::Color color = sf::Color::Green;
     _type = type;
@@ -35,12 +33,18 @@ Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
         break;
 
     case EnemiType::Boss:
-        sounds.back().play();
         radius = 540.f;
-        color = sf::Color::Magenta;
+        color = sf::Color(57,255,20);
         speed = 15.f;
         hp = 3000.f;
         isBoss = true;
+
+        for (int i = 0; i < 8; ++i)
+        {
+            sounds.emplace_back(buffer);
+            sounds.back().setVolume(500);
+            sounds.back().play();
+        }
         break;
 
     case EnemiType::Small:
@@ -54,7 +58,7 @@ Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
     case EnemiType::Zombie:
     default:
         radius = 30.f;
-        color = sf::Color::Green;
+        color = sf::Color(0,122,0);
         speed = 120.f;
         hp = 150.f;
         break;

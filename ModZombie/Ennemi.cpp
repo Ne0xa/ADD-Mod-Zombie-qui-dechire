@@ -36,14 +36,14 @@ Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
         hp = 3000.f;
         isBoss = true;
         break;
-    case EnemiType::Hunter:
+    case EnemiType::Muk:
         radius = 45.f;
         color = sf::Color(70, 70, 70);
-        speed = 200.f;
+        speed = 302.f;
         hp = 1000.f;
         isBoss = true;
-        isHunter = true;
-        name = "Hunter";
+        isMuk = true;
+        name = "Muk le Mutant";
         break;
 
     case EnemiType::Small:
@@ -57,13 +57,13 @@ Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
     case EnemiType::Zombie:
     default:
         radius = 30.f;
-        color = sf::Color(0, 2, 0);
+        color = sf::Color(0, 225, 0);
         speed = 120.f;
         hp = 100.f;
         break;
 
     }
-    isHunter = (type == EnemiType::Hunter);
+    isMuk = (type == EnemiType::Muk);
     maxHp = hp;
     
     
@@ -80,7 +80,7 @@ Ennemi::~Ennemi()
 
 void Ennemi::update(float dt, const sf::Vector2f& positionJoueur) {
     
-    if (isBoss && !isHunter)
+    if (isBoss && !isMuk)
     {
         shape.move({ -speed * dt, 0.f });
 
@@ -91,8 +91,16 @@ void Ennemi::update(float dt, const sf::Vector2f& positionJoueur) {
     }
 
     
-    if (isHunter)
+    if (isMuk)
     {
+        for (size_t i = 0; i < trail.size(); )
+        {
+            trail[i].life -= dt;
+            if (trail[i].life <= 0.f)
+                trail.erase(trail.begin() + i);
+            else
+                i++;
+        }
         sf::Vector2f direction = positionJoueur - shape.getPosition();
         float length = std::sqrt(direction.x * direction.x + direction.y * direction.y);
 
@@ -109,6 +117,16 @@ void Ennemi::update(float dt, const sf::Vector2f& positionJoueur) {
                 sf::Vector2f side(-direction.y, direction.x);
                 if (rand() % 2 == 0)
                     side = -side;
+
+                sf::Vector2f startPos = shape.getPosition();
+                sf::Vector2f jump = side * 250.f;
+                for (int i = 0; i < 8; i++)
+                {
+                    Trail g;
+                    g.position = startPos + jump * (i / 8.f);
+                    g.life = 0.4f;
+                    trail.push_back(g);
+                }
 
                 shape.move(side * 250.f);
 
@@ -133,11 +151,22 @@ void Ennemi::update(float dt, const sf::Vector2f& positionJoueur) {
     }
 }
 void Ennemi::draw(sf::RenderWindow& window) {
+
+    for (size_t i = 0; i < trail.size(); i++)
+    {
+        float ratio = trail[i].life / 0.4f;   
+
+        sf::CircleShape ghost(shape.getRadius() * ratio);
+        ghost.setOrigin({ ghost.getRadius(), ghost.getRadius() });
+        ghost.setPosition(trail[i].position);
+        ghost.setFillColor(sf::Color(70, 70, 70, (std::uint8_t)(150 * ratio)));
+        window.draw(ghost);
+    }
     window.draw(shape);
 
     if (!isBoss) return;
 
-    if (isHunter)
+    if (isMuk)
     {
         
         sf::Vector2f wc = shape.getPosition();

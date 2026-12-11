@@ -32,7 +32,7 @@ void GameManager::update(float dt, sf::Vector2f v)
         for (Ennemi &ennemi : ennemis) {
             if (collides(bullet.shape, ennemi.shape)) 
             {
-                if (ennemi.isHunter && rand() % 2 == 0)
+                if (ennemi.isMuk && rand() % 2 == 0)
                 {
                     bullet.alive = false;        
                     ennemi.teleportTimer = 15.f; 
@@ -73,13 +73,13 @@ void GameManager::update(float dt, sf::Vector2f v)
         if (roll == 0 && !isBossAlive())
         {
             ennemis.clear();
-            ennemis.emplace_back(sf::Vector2f(2200.f, 540.f), EnemiType::Boss);
+            ennemis.emplace_back(sf::Vector2f(2400.f, 540.f), EnemiType::Boss);
             bossSpawned = true;
         }
         else if (roll == 1 && !isBossAlive())
         {
             ennemis.clear();
-            ennemis.emplace_back(sf::Vector2f(1800.f, 540.f), EnemiType::Hunter);
+            ennemis.emplace_back(sf::Vector2f(1800.f, 540.f), EnemiType::Muk);
             bossSpawned = true;
         }
         else

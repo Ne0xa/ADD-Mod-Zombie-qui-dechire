@@ -8,6 +8,7 @@ void VFXManager::update(float dt) {
 	spawn->update(dt);
 	death.update(dt);
 	hit.update(dt);
+	impact.update(dt);
 }
 
 void VFXManager::draw(sf::RenderWindow& window) {
@@ -15,17 +16,15 @@ void VFXManager::draw(sf::RenderWindow& window) {
 	spawn->draw(window);
 	death.draw(window);
 	hit.draw(window);
+	impact.draw(window);
 }
 
-//void VFXManager::playMuzzleFlash(sf::Vector2f pos, sf::Vector2f dir)
-//{
-//	std::cout << "MuzzleFlash called" << std::endl;
-//}
-//
-//void VFXManager::playBulletImpact(sf::Vector2f pos, sf::Vector2f normal)
-//{
-//	std::cout << "BulletImpact called" << std::endl;
-//}
+
+void VFXManager::playBulletImpact(sf::Vector2f pos, sf::Color color)
+{
+	std::cout << "BulletImpact called" << std::endl;
+	impact.start(pos, color);
+}
 
 void VFXManager::playExplosion(sf::Vector2f pos, sf::Color color)
 {

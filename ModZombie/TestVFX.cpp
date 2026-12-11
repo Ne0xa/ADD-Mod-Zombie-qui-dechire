@@ -19,10 +19,9 @@ int main()
 
 	std::cout << "Test VFX" << std::endl;
 	std::cout << "1 : Spawn du joueur" << std::endl;
-	std::cout << "2 : Muzzle flash" << std::endl;
-	std::cout << "3 : Impact de balle" << std::endl;
-	std::cout << "4 : Mort enemie" << std::endl;
-	std::cout << "5 : Player Hit" << std::endl;
+	std::cout << "2 : Impact de balle" << std::endl;
+	std::cout << "3 : Mort enemie" << std::endl;
+	std::cout << "4 : Player Hit" << std::endl;
 	std::cout << "Echap : quitter" << std::endl;
 
 	while (window.isOpen()) {
@@ -46,21 +45,17 @@ int main()
 					playerExists = true;
 					vfx->playSpawn(mouse, sf::Color(80, 200, 255));
 				}
-
-				//// 2 : muzzle flash
-				//if (key->code == sf::Keyboard::Key::Num2)
-				//	vfx.playMuzzleFlash(mouse, sf::Vector2f(1.f, 0.f));
-
-				//// 3 : impact
-				//if (key->code == sf::Keyboard::Key::Num3)
-				//	vfx.playBulletImpact(mouse, sf::Vector2f(1.f, 0.f));
+				
+				// 3 : impact
+				if (key->code == sf::Keyboard::Key::Num2)
+					vfx->playBulletImpact(mouse, sf::Color::Yellow);
 
 				// 4 : Mort enemie
-				if (key->code == sf::Keyboard::Key::Num4)
+				if (key->code == sf::Keyboard::Key::Num3)
 					vfx->playExplosion(mouse, sf::Color::Red);
 
 				// 5 : Player Hit
-				if (key->code == sf::Keyboard::Key::Num5)
+				if (key->code == sf::Keyboard::Key::Num4)
 				{
 					vfx->playPlayerHit();
 				}

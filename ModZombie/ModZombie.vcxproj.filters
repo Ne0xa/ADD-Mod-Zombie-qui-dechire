@@ -7,9 +7,7 @@
     <ClCompile Include="ModZombie.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="VFX\Effects\BulletImpact.cpp" />
-    <ClCompile Include="VFX\Effects\Death.cpp" />
     <ClCompile Include="VFX\Effects\Explosion.cpp" />
-    <ClCompile Include="VFX\Effects\MuzzleFlash.cpp" />
     <ClCompile Include="VFX\Effects\VFXSpawn.cpp" />
     <ClCompile Include="VFX\Particle.cpp" />
     <ClCompile Include="VFX\ParticleSystem.cpp" />
@@ -17,6 +15,8 @@
     <ClCompile Include="Spawner.cpp" />
     <ClCompile Include="VFX\VFXManager.cpp" />
     <ClCompile Include="TestVFX.cpp" />
+    <ClCompile Include="UIManager.cpp" />
+    <ClCompile Include="VFX\Effects\VFXPlayerHit.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="bullet.h" />
@@ -25,13 +25,13 @@
     <ClInclude Include="Player.h" />
     <ClInclude Include="Spawner.h" />
     <ClInclude Include="VFX\Effects\BulletImpact.h" />
-    <ClInclude Include="VFX\Effects\Death.h" />
     <ClInclude Include="VFX\Effects\Explosion.h" />
-    <ClInclude Include="VFX\Effects\MuzzleFlash.h" />
     <ClInclude Include="VFX\Effects\VFXSpawn.h" />
     <ClInclude Include="VFX\Particle.h" />
     <ClInclude Include="VFX\ParticleSystem.h" />
     <ClInclude Include="VFX\VFXManager.h" />
     <ClInclude Include="weapon.h" />
+    <ClInclude Include="UIManager.h" />
+    <ClInclude Include="VFX\Effects\VFXPlayerHit.h" />
   </ItemGroup>
 </Project>

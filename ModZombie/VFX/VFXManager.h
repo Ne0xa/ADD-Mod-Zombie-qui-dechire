@@ -4,6 +4,7 @@
 #include "Effects/VFXSpawn.h"
 #include "Effects/Explosion.h"
 #include "Effects/VFXPlayerHit.h"
+#include "Effects/BulletImpact.h"
 
 class VFXManager
 {
@@ -11,8 +12,7 @@ public:
 	void update(float dt);
 	void draw(sf::RenderWindow& window);
 
-	//void playMuzzleFlash(sf::Vector2f pos, sf::Vector2f dir);
-	//void playBulletImpact(sf::Vector2f pos, sf::Vector2f normal);
+	void playBulletImpact(sf::Vector2f pos, sf::Color color);
 	void playExplosion(sf::Vector2f pos, sf::Color color);
 	void playPlayerHit();
 
@@ -26,6 +26,7 @@ private:
 	ParticleSystem particles;
 	VFXSpawn spawn;
 	Explosion death{ 80.f, 10.f, 0.5f };
+	BulletImpact impact{ 40.f, 5.f, 0.3f };
 	PlayerHit hit{ sf::Vector2f(1280.f, 720.f), 0.3f };
 	static VFXManager* instance;
 };

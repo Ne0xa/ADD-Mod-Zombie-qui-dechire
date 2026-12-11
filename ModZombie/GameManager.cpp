@@ -20,7 +20,11 @@ GameManager* GameManager::getInstance()
         instance->buffer.loadFromFile("SFX/Bruit de zombie qui meurt.mp3");
         
         for (int i = 0; i < 8; ++i)
+        {
             instance->sounds.emplace_back(instance->buffer);
+            instance->sounds.back().setVolume(200);
+        }
+        
     }
     return instance;
 }

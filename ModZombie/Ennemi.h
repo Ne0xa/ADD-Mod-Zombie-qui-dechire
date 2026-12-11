@@ -1,5 +1,6 @@
 #pragma once
 #include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
 enum class EnemiType
 {
     Zombie,
@@ -29,6 +30,8 @@ public:
     static void spawnEnnemi(sf::Vector2f position, EnemiType type = EnemiType::Zombie);
     bool isBoss = false;
 private:
+    sf::SoundBuffer buffer;
+    std::vector<sf::Sound> sounds;
     float speed = 80.f;    
 };
 

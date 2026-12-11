@@ -4,10 +4,14 @@
 #include "GameManager.h"
 #include <iostream>
 #include "VFX/VFXManager.h"
+#include <SFML/Audio.hpp>
 
 Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
 {
-    
+    buffer.loadFromFile("SFX/Boss très méchant.mp3");
+
+    for (int i = 0; i < 8; ++i)
+        sounds.emplace_back(buffer);
     float radius = 15.f;
     sf::Color color = sf::Color::Green;
     _type = type;
@@ -31,6 +35,7 @@ Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
         break;
 
     case EnemiType::Boss:
+        sounds.back().play();
         radius = 540.f;
         color = sf::Color::Magenta;
         speed = 15.f;

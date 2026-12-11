@@ -159,6 +159,7 @@
       <AdditionalModuleDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">./external/SFML-2.5.1/include;%(AdditionalModuleDependencies)</AdditionalModuleDependencies>
     </ClCompile>
     <ClCompile Include="Player.cpp" />
+    <ClCompile Include="ScreenShaker.cpp" />
     <ClCompile Include="Spawner.cpp" />
     <ClCompile Include="UIManager.cpp" />
     <ClCompile Include="TestVFX.cpp" />
@@ -176,6 +177,7 @@
     <ClInclude Include="Ennemi.h" />
     <ClInclude Include="GameManager.h" />
     <ClInclude Include="Player.h" />
+    <ClInclude Include="ScreenShaker.h" />
     <ClInclude Include="Spawner.h" />
     <ClInclude Include="UIManager.h" />
     <ClInclude Include="VFX\Effects\BulletImpact.h" />

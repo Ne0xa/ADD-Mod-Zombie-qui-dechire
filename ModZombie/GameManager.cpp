@@ -7,6 +7,7 @@
 #include "UIManager.h"
 #include <cmath>
 #include "Player.h"
+#include "ScreenShaker.h"
 
 GameManager* GameManager::instance = nullptr;
 
@@ -33,6 +34,7 @@ void GameManager::update(float dt, sf::Vector2f v)
             if (collides(bullet.shape, ennemi.shape)) 
             {
                 ennemi.takeDamage(bullet.dmg);
+                ScreenShaker::shakeStart(5.f, 0.2f, 0.05f);
                 bullet.alive = false;   
                 
                     if (ennemi.hp <= 0) 

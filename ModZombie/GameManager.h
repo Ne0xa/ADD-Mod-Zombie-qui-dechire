@@ -30,12 +30,12 @@ private:
 
 	static GameManager* instance; 
 	GameManager() = default;
-	int score = 0;
+	int score = 10000;
 	bool hasUpdated = false;
 	float targetTime = 5.f;
 	sf::Vector2f targetPosition{ 960.f, 540.f };
 	bool bossSpawned = false;
-	int nextEventScore = 1000;
+	int nextEventScore = 11000;
 	void spawnWave();
 	int playerCount = 1;
 };

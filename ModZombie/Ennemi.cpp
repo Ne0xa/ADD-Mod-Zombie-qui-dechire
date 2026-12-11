@@ -13,6 +13,7 @@ Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
     float radius = 15.f;
     sf::Color color = sf::Color::Green;
     _type = type;
+    int rdm = rand() % 2;
     switch (type)
     {
     case EnemiType::Tank:
@@ -33,6 +34,8 @@ Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
         break;
 
     case EnemiType::Boss:
+        if (rdm == 0)buffer.loadFromFile("SFX/Muahaha.mp3");
+        else buffer.loadFromFile("SFX/Zeub-le-zombie-arrive.mp3");
         radius = 540.f;
         color = sf::Color(57,255,20);
         speed = 15.f;
@@ -47,6 +50,8 @@ Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
         }
         break;
     case EnemiType::Muk:
+        if (rdm==0)buffer.loadFromFile("SFX/Muk-le-mutant-arrive-sous-steroide.mp3");
+        else buffer.loadFromFile("SFX/Elon-muk-le-mutant.mp3");
         radius = 45.f;
         color = sf::Color(70, 70, 70);
         speed = 302.f;
@@ -54,6 +59,12 @@ Ennemi::Ennemi(sf::Vector2f position, EnemiType type)
         isBoss = true;
         isMuk = true;
         name = "Muk le Mutant";
+        for (int i = 0; i < 8; ++i)
+        {
+            sounds.emplace_back(buffer);
+            sounds.back().setVolume(500);
+            sounds.back().play();
+        }
         break;
 
     case EnemiType::Small:

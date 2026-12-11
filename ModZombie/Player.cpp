@@ -54,7 +54,10 @@ void Player::update(float dt)
     {
         shape.setRotation(sf::radians(std::atan2(y, x))+sf::degrees(90.f));
     }
-    availableGuns[currentGun]->decrementCd(dt);
+    for (std::unique_ptr<Weapon>& gun : availableGuns)
+    {
+        gun->decrementCd(dt);
+    }
     if (shoot) 
     {
         availableGuns[currentGun]->shoot(shape.getRotation(), color, shape.getPosition(), dt);

@@ -11,6 +11,50 @@
 #include <SFML/Audio.hpp>
 #include "ScreenShaker.h"
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//
+//
+//
+//                                          ███╗   ███╗ ██████╗ ██████╗ ███████╗   ███████╗ ██████╗ ███╗   ███╗██████╗ ██╗███████╗
+//                                          ████╗ ████║██╔═══██╗██╔══██╗██╔════╝   ╚══███╔╝██╔═══██╗████╗ ████║██╔══██╗██║██╔════╝
+//                                          ██╔████╔██║██║   ██║██║  ██║█████╗       ███╔╝ ██║   ██║██╔████╔██║██████╔╝██║█████╗
+//                                          ██║╚██╔╝██║██║   ██║██║  ██║██╔══╝      ███╔╝  ██║   ██║██║╚██╔╝██║██╔══██╗██║██╔══╝
+//                                          ██║ ╚═╝ ██║╚██████╔╝██████╔╝███████╗   ███████╗╚██████╔╝██║ ╚═╝ ██║██████╔╝██║███████╗
+//                                          ╚═╝     ╚═╝ ╚═════╝ ╚═════╝ ╚══════╝   ╚══════╝ ╚═════╝ ╚═╝     ╚═╝╚═════╝ ╚═╝╚══════╝
+//
+//
+//
+//
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 int main()
 {
     srand((unsigned int)time(nullptr));
@@ -21,7 +65,7 @@ int main()
     window.setView(camera);
     sf::SoundBuffer ost("SFX/Music.mp3");
     sf::Sound sound(ost);
-    sound.setVolume(40);
+    sound.setVolume(20);
     sound.play();
     std::list <sf::SoundBuffer> buffer;
     std::vector<sf::Sound> sounds;
@@ -208,7 +252,7 @@ int main()
             spawnTimer += dt;
 
             
-            float currentCooldown = spawnCooldown / (.5f + (players.size() - 1* playerFactor));
+            float currentCooldown = spawnCooldown / (.5f + ((players.size() - 1) * playerFactor) + int(i / 500));
 
             if (spawnTimer >= currentCooldown)
             {

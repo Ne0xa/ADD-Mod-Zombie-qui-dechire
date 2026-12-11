@@ -116,7 +116,6 @@ void GameManager::update(float dt, sf::Vector2f v)
             Ennemi& zob = ennemis.back();
             zob.hp += 1000.f * (playerCount - 1) + score;
             zob.maxHp = zob.hp;
-            std::cout << "Zob hp: " << zob.hp << " (players: " << playerCount << ")\n";
             bossSpawned = true;
         }
         else if (roll == 1 && !isBossAlive())

@@ -9,12 +9,16 @@
 #include"UIManager.h"
 #include "VFX/VFXManager.h"
 #include <SFML/Audio.hpp>
+#include "ScreenShaker.h"
 
 int main()
 {
     srand((unsigned int)time(nullptr));
     sf::RenderWindow window(sf::VideoMode({ 1920, 1080 }), "ModZombie", sf::State::Windowed);
+    sf::View camera(sf::Vector2f(1920.f / 2.f, 1080.f / 2.f), sf::Vector2f(1920.f, 1080.f));
+    ScreenShaker::init(camera.getCenter());
     window.setFramerateLimit(60);
+    window.setView(camera);
     sf::SoundBuffer ost("SFX/Music.mp3");
     sf::Sound sound(ost);
     sound.setVolume(40);
@@ -105,7 +109,7 @@ int main()
                 window.close();
 
 
-
+            
 
 
             if (players.size() > 0) 
@@ -144,6 +148,8 @@ int main()
         float dt = clock.restart().asSeconds();
         
         GameManager::getInstance()->update(dt, sf::Vector2f());
+        ScreenShaker::update(dt, camera);
+        window.setView(camera);
         GameManager::getInstance()->updateEnemies(dt, players);
         for (auto& [id, player] : players) 
         {

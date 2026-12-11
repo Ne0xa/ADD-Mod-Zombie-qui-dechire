@@ -7,6 +7,7 @@
 #include "UIManager.h"
 #include <cmath>
 #include "Player.h"
+#include "ScreenShaker.h"
 #include "VFX/VFXManager.h"
 
 GameManager* GameManager::instance = nullptr;
@@ -48,6 +49,11 @@ void GameManager::update(float dt, sf::Vector2f v)
             {
                 VFXManager::getManager()->playBulletImpact(bullet.shape.getPosition(),sf::Color::Yellow );
                 ennemi.takeDamage(bullet.dmg);
+                ScreenShaker::shakeStart(5.f, 0.2f, 0.05f);
+                bullet.alive = false;   
+                
+                    if (ennemi.hp <= 0) 
+
                 bullet.alive = !bullet.destroyOnHit;
                 bullet.lastHit = &ennemi;
                 if (ennemi.hp <= 0)

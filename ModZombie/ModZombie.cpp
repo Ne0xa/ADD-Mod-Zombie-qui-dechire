@@ -135,7 +135,8 @@ int main()
                 VFXManager::getManager()->playPlayerHit();
                 UIManager::getInstance()->hp.pop_back();
                 hp--;
-
+                if (hp < 0)
+                    break;
 
                 int randomIndex = rand() % sounds.size();
                 sounds[randomIndex].play();

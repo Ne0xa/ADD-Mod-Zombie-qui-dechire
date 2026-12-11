@@ -10,7 +10,7 @@ public:
 	static void shakeStop();
 
 private:
-	static constexpr float MATH_PI = 3.14f;
+	static constexpr float MATH_PI = 3.14159f;
 	static float _intensity;
 	static float _duration;
 	static float _period;
